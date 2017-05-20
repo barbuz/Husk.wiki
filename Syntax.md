@@ -1,0 +1,84 @@
+This page documents the syntax of Husk programs.
+
+## Program structure
+
+A Husk program consists of one or more lines, each of which defines a function (or a constant value).
+The first line is the _main function_, which is called during execution, the rest are _auxiliary functions_.
+These functions can be accessed using subscript digits `₁` through `₉`.
+
+Each line is a single _expression_.
+Expressions are either atomic (literals and built-ins), or constructed from other expressions by juxtaposition, grouping with `()`, or lambda abstraction.
+Parentheses are implicitly closed at end of line.
+
+Juxtaposition can be thought of as an invisible infix operation that associates to the left: `ABC` really means `(AB)C`.
+The invisible operator has a nondeterministic type with the following implementations:
+
+- Function application: `AB` can be function `A` applied to value `B`. In a conventional programming language, this would be `A(B)`.
+- Composition: `AB` can be the function that applies first `B` a value, then `A` to the result. Thus `ABC` can be interpreted as `A(B(C))`.
+- 2-composition: `AB` can be the function that applies first `B` to two values, then `A` to the result. Thus `ABCD` can be `A(B(C,D))`.
+- 3-composition: as above, but with three values. Thus `ABCDE` can be `A(B(C,D,E))`.
+- 4-composition: as above, but with four values. Thus `ABCDEF` can be `A(B(C,D,E,F))`.
+
+In practice, you can usually think of Husk's syntax like this.
+Each token has some unknown arity (number of arguments), ranging from 0 to 4.
+The compiler guesses an arity for each token and parses the program accordingly.
+Missing arguments cause an expression to be interpreted as a function of those arguments.
+In reality, things are a bit more subtle and the guessing happens during type inference instead of parsing.
+
+## Literals
+
+### Numbers
+
+A sequence of digits is interpreted as an integer or float (its type is nondeterministic).
+If the sequence contains a period, it is interpreted as a floating point number.
+Multiple consecutive numbers must be separated by spaces.
+There are no negative number literals, so to get a negative number, use the negation function `_`.
+
+### Characters
+
+A character literal has the format `'c`, where `c` is any character.
+A string literal is a sequence of characters surrounded by double quotes `"`.
+The trailing quote can be omitted at end of line.
+The characters `\"¦¨¶` and newlines should be escaped with backslashes.
+The unescaped characters `¦¨¶` can be used for backslash, double quote and newline, respectively.
+Semantically, strings are lists of characters.
+
+### Command line inputs
+
+Input values given on the command line follow Haskell's formatting conventions.
+Negative numbers are denoted with the minus sign `-`, and digit sequences without dots are always interpreted as integers.
+Characters are in the format `'c'` instead of `'c`, and the characters `\'` and newlines must be escaped.
+Strings are not closed implicitly, and the shorthands `¦¨¶` are not available.
+Lists have the format `[1,2,3]`, and pairs `(1,'c')`.
+
+Sometimes the type of an input value cannot be deduced unambiguously, like for an empty list, and this can affect type inference and program semantics.
+For this reason, types can be explicitly specified by prepending `:` and the type.
+The syntax for types is a simple prefix grammar with the following tokens:
+
+- `I` for integers, arity 0.
+- `D` for floats, arity 0.
+- `C` for chars, arity 0.
+- `L` for lists, arity 1.
+- `P` for pairs, arity 2.
+
+For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
+
+## Lambdas
+
+The characters `λμξφψχ` are used for _lambda abstraction_.
+If `E` is an expression, then `λE)` is an anonymous function that takes one argument and returns `E`.
+The argument can be accessed with the superscript `¹`, and the closing parenthesis is optional at end of line.
+With nested lambdas, we use _de Bruijn indexing_ with superscripts `¹` through `⁹`: `¹` is the argument of the closest lambda, `²` the argument of the next one, and so on.
+The characters `μξ` are shortcuts for nested lambdas: `μE)` is the same as `λλE))`, and `ξE)` is the same as `λλλE)))`.
+The characters `φψχ` correspond to `λμξ`, but they define _fixpoint lambdas_: the first argument refers to the anonymous function itself.
+They can be used to implement recursion.
+
+If you use a superscript digit that is larger than the number of enclosing lambdas, it will refer to an argument of the whole line.
+It effectively causes the appropriate number of lambdas to be implicitly inserted at the beginning of the line.
+Thus the line `λ³"Hello"` is equivalent to `λλλ³"Hello"`, and the `³` refers to the first argument of the line.
+
+## Built-ins
+
+Most Husk built-ins are one character long, and denote functions.
+For example, as mentioned above, `_` is the negation function.
+The list of built-ins can be found on its own Wiki page.

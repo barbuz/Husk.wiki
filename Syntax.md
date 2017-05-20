@@ -82,3 +82,13 @@ Thus the line `λ³"Hello"` is equivalent to `λλλ³"Hello"`, and the `³` ref
 Most Husk built-ins are one character long, and denote functions.
 For example, as mentioned above, `_` is the negation function.
 The list of built-ins can be found on its own Wiki page.
+
+## Source formats
+
+Husk programs can be written in three formats: Unicode, bytes, and verbose ASCII.
+In Unicode mode, the source file is simply read as a Unicode string.
+In bytes mode, the source is read as a byte string, and each byte is interpreted as a character via the Husk code page.
+Verbose mode is equivalent to Unicode mode, except that every non-ASCII character has an ASCII alias that can be used in its place, surrounded by backslashes.
+For example, `≤` can be replaced by `\leq\`.
+A literal backslash is `\\`.
+The list of aliases is given on a separate Wiki page.

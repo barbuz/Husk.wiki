@@ -22,4 +22,37 @@ _The list is currently incomplete._
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `‼`    | `dex`     | `index`  | `TInt -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TInt -> x` | `index` with flipped arguments
-
+|   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
+|   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TInt` | Less than or equal
+|   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TInt` | Greater than or equal
+|   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
+|   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TInt` | Not equal
+|   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TInt` | Negation of truthiness
+|   `÷`    | `div`     | `idiv`   | `(Number m, Number n) => m -> n -> TInt` | Integer division
+|   ` `    |           | Space    | | Token separator
+|   `"`    |           | Double quote | | String delimiter
+|   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TInt` | Number of list elems where function result is truthy
+|          |           | `count`  | `(Concrete x) => x -> [x] -> TInt` | Number of occurrences of value in list
+|   `%`    |           | `mod`    | `(Number n) => n -> n -> n` | Modulus of second argument by first
+|          |           | `modDI`  | `TInt -> TDouble -> TDouble` | Modulus of integer and double
+|          |           | `modID`  | `TDouble -> TInt -> TDouble` | Modulus of double and integer
+|   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | First argument if falsy, else second
+|          |           | `and'`   | `(Concrete x, Number n) => x -> x -> n` | Are both arguments truthy?
+|   `'`    |           | Single quote | | Character delimiter
+|   `()`   |           | Parentheses | | Group expressions
+|   `*`    |           | `mul`    | `(Number n) => n -> n -> n` | Multiply numbers
+|          |           | `mulDI`  | `TInt -> TDouble -> TDouble` | Multiply integer and double
+|          |           | `mulID`  | `TDouble -> TInt -> TDouble` | Multiply double and integer
+|   `+`    |           | `add`    | `(Number n) => n -> n -> n` | Add numbers
+|          |           | `addDI`  | `TInt -> TDouble -> TDouble` | Add integer and double
+|          |           | `addID`  | `TDouble -> TInt -> TDouble` | Add double and integer
+|          |           | `cat`    | `[x] -> [x] -> [x]` | Concatenate lists
+|   `,`    |           | `pair`   | `x -> y -> (x, y)` | Construct pair
+|   `-`    |           | `sub`    | `(Number n) => n -> n -> n` | Subtract first argument from second
+|          |           | `subDI`  | `TInt -> TDouble -> TDouble` | Subtract integer from double
+|          |           | `addID`  | `TDouble -> TInt -> TDouble` | Subtract double from integer
+|          |           | `diffl`  | `(Concrete x) => [×] -> [x] -> [x]` | List difference
+|          |           | `del`    | `(Concrete x) => x -> [x] -> [x]` | Remove first occurrence of element from list
+|   `.`    |           | Decimal point | | Used in floating point literals
+|   `/`    |           | `div`    | `(Number m, Number n) => m -> n -> TDouble` | Floating point division
+|  `0`-`9` |           | Digits   | | Used in numeric literals

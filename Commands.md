@@ -64,14 +64,18 @@ _The list is currently incomplete._
 |   `>`    |           | `gt`     | `(Concrete x) => x -> x -> TInt` | Greater than
 |   `?`    |           | `if`     | `(Concrete x) => y -> y -> x -> y` | Ternary if conditioned on third argument
 |          |           | `if2`    | `(Concrete x) => (x -> y) -> y -> x -> y` | If truthy, apply function, else give default value
-|          |           | `fif`    | `(Concrete x) => (z -> x) -> (z -> y) -> (z -> y) -> z -> y` | Ternary if for functions
+|          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
 |   `F`    |           | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TInt` | Length of list
 |          |           | `nlen`   | `(Number n) => n -> TInt` | Length of string representation
 |   `N`    |           | `nats`   | `(Number n) => [n]` | Infinite list of natural numbers
+|   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
+|   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
+|          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
+|   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
 |   `_`    |           | `neg`    | `(Number n) => n -> n` | Negate a number
 |   `c`    |           | `chr`    | `TInt -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TInt` | Convert character to integer
@@ -98,10 +102,11 @@ _The list is currently incomplete._
 |          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
 |          |           | `com4`   | `(v -> w) -> (x -> y -> z -> u -> v) -> x -> y -> z -> u -> w` | Quaternary composition
 | `₁`-`₉`  | `one`-`nin`| Subscript digits | | Line labels
-|   `Λ`    | `Lam`     | `list`   | `y -> (x -> [x] -> y) -> [x] -> y` | Pattern match on list
+|   `Γ`    | `Gam`     | `list`   | `y -> (x -> [x] -> y) -> [x] -> y` | Pattern match on list
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
+|   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> b` | Check if all elements satisfy the predicate
 |   `Π`    | `Pi`      | `prod`   | `(Number n) => [n] -> n` | Product of list
 |          |           | `fact`   | `(Number n) => n -> n` | Factorial
 |          |           | `cartes` | `[[x]] -> [[x]]` | Cartesian product
@@ -117,6 +122,7 @@ _The list is currently incomplete._
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
 | `¹`-`⁹`  | `One`-`Nin` | Superscript digits | | Lambda arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TInt` | Index of first occurrence, or 0 if not found
+|          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TInt` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
 |   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list

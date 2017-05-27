@@ -19,6 +19,7 @@ _The list is currently incomplete._
 |          |           | `succN`  | `(Number n) => n -> n` | Increment number
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
+|   `¦`    | `bar`     | `divds`  | `(Number n) => n -> n -> TInt` | Does second argument divide first
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TInt` | Less than or equal
@@ -71,12 +72,14 @@ _The list is currently incomplete._
 |   `L`    |           | `len`    | `[x] -> TInt` | Length of list
 |          |           | `nlen`   | `(Number n) => n -> TInt` | Length of string representation
 |   `N`    |           | `nats`   | `(Number n) => [n]` | Infinite list of natural numbers
+|   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
 |   `_`    |           | `neg`    | `(Number n) => n -> n` | Negate a number
+| `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
 |   `c`    |           | `chr`    | `TInt -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TInt` | Convert character to integer
 |   `f`    |           | `filter` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Filter list by predicate
@@ -86,7 +89,10 @@ _The list is currently incomplete._
 |   `i`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
-|   `o`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
+|   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
+|          |           | `com2`   | `(z -> u) -> (x -> y -> z) -> x -> y -> u` | Binary composition
+|          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
+|          |           | `com4`   | `(v -> w) -> (x -> y -> z -> u -> v) -> x -> y -> z -> u -> w` | Quaternary composition
 |   `p`    |           | `pfac`   | `TInt -> [TInt]` | Prime factorization
 |   `r`    |           | `read`   | `(Concrete x) => [TChar] -> x` | Convert string to value
 |   `s`    |           | `show`   | `(Concrete x) => x -> [TChar]` | Convert value to string
@@ -97,10 +103,6 @@ _The list is currently incomplete._
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
-|   `·`    | `bul`     | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
-|          |           | `com2`   | `(z -> u) -> (x -> y -> z) -> x -> y -> u` | Binary composition
-|          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
-|          |           | `com4`   | `(v -> w) -> (x -> y -> z -> u -> v) -> x -> y -> z -> u -> w` | Quaternary composition
 | `₁`-`₉`  | `one`-`nin`| Subscript digits | | Line labels
 |   `Γ`    | `Gam`     | `list`   | `y -> (x -> [x] -> y) -> [x] -> y` | Pattern match on list
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
@@ -138,10 +140,12 @@ _The list is currently incomplete._
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
+|   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
-|   `ö`    | `Do`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
+|   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
+|   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list

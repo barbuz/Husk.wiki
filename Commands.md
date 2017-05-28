@@ -26,6 +26,7 @@ _The list is currently incomplete._
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TInt` | Greater than or equal
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
 |   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TInt` | Not equal
+|   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TInt` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
 |   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TInt` | Negation of truthiness
 |   `÷`    | `div`     | `idiv`   | `(Number m, Number n) => m -> n -> TInt` | Integer division
 |   ` `    |           | Space    | | Token separator

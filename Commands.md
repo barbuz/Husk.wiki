@@ -140,8 +140,13 @@ _The list is currently incomplete._
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
+|   `ṁ`    | `dm`      | `cmap`    | `(x -> [y]) -> [x] -> [y]` | Map function over list and concat the result
+|          |           | `smap`    | `(Number n) => (x -> n) -> [x] -> n` | Map function over list and sum the result
+|          |           | `cmapr`   | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
+|          |           | `smapr`   | `(Number n) => [x -> n] -> x -> n` | Map list of functions over value and sum the result
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
+|   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate

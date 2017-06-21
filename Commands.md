@@ -29,7 +29,7 @@ _The list is currently incomplete._
 |   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TInt` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
 |   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TInt` | Negation of truthiness
 |   `÷`    | `div`     | `idiv`   | `(Number m, Number n) => m -> n -> TInt` | Integer division
-|   ` `    |           | Space    | | Token separator
+|   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
 |   `!`    |           | `index`  | `TInt -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TInt -> x` | `index` with flipped arguments
 |   `"`    |           | Double quote | | String delimiter
@@ -104,7 +104,7 @@ _The list is currently incomplete._
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
-| `₁`-`₉`  | `one`-`nin`| Subscript digits | | Line labels
+| `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
 |   `Γ`    | `Gam`     | `list`   | `y -> (x -> [x] -> y) -> [x] -> y` | Pattern match on list
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
@@ -123,7 +123,7 @@ _The list is currently incomplete._
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
-| `¹`-`⁹`  | `One`-`Nin` | Superscript digits | | Lambda arguments
+| `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TInt` | Index of first occurrence, or 0 if not found
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TInt` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
@@ -161,3 +161,9 @@ _The list is currently incomplete._
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |   `»`    | `rr`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
+
+## Modifier functions
+
+This is the list of functions applied to overflowing line labels:
+
+| `argdup` | `flip` | `map` | `zip` | `hook` |

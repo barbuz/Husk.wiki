@@ -5,7 +5,7 @@ This page documents the syntax of Husk programs.
 A Husk program consists of one or more lines, each of which defines a function (or a constant value).
 The first line is the _main function_, which is called during execution, the rest are _auxiliary functions_.
 These functions can be accessed using subscript digits `₀` through `₉`.
-They are parsed individually, but you can parse a multi-digit number by prepending a space to a string of subscripts, like this: ` ₁₀`.
+They are parsed individually, but you can parse a multi-digit number by prepending a space to a string of subscripts.
 
 You can _mark_ a line by adding one leading space to it.
 The subscript labels on unmarked lines ignore marked lines, and work on the list of unmarked lines instead.

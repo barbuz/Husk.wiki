@@ -4,7 +4,20 @@ This page documents the syntax of Husk programs.
 
 A Husk program consists of one or more lines, each of which defines a function (or a constant value).
 The first line is the _main function_, which is called during execution, the rest are _auxiliary functions_.
-These functions can be accessed using subscript digits `₁` through `₉`.
+These functions can be accessed using subscript digits `₀` through `₉`.
+They are parsed individually, but you can parse a multi-digit number by prepending a space to a string of subscripts.
+
+You can _mark_ a line by adding one leading space to it.
+The subscript labels on unmarked lines ignore marked lines, and work on the list of unmarked lines instead.
+On marked lines, labels work normally and you can refer to any line, marked or unmarked.
+The purpose of this syntax is to let extra code to be easily added to a complete program without disturbing the labeling.
+
+A subscript number larger than the number of lines is not automatically a syntax error.
+Suppose that there are **N** lines in a program (or **N** unmarked lines, if the label is on an unmarked line), and you have a label with value **M**.
+The label will refer to line number **M mod N**, and apply the _modifier function_ with index **M / N** to it.
+The list of modifier functions can be found on the Commands page.
+
+## Expressions
 
 Each line is a single _expression_.
 Expressions are either atomic (literals and built-ins), or constructed from other expressions by juxtaposition, grouping with `()`, or lambda abstraction.
@@ -68,7 +81,8 @@ For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
 The characters `λμξφψχ` are used for _lambda abstraction_.
 If `E` is an expression, then `λE)` is an anonymous function that takes one argument and returns `E`.
 The argument can be accessed with the superscript `¹`, and the closing parenthesis is optional at end of line.
-With nested lambdas, we use _de Bruijn indexing_ with superscripts `¹` through `⁹`: `¹` is the argument of the closest lambda, `²` the argument of the next one, and so on.
+With nested lambdas, we use _de Bruijn indexing_ with superscripts `⁰` through `⁹`: `⁰` is the argument of the closest lambda, `¹` the argument of the next one, and so on.
+Similarly to the line labels, a space followed by a string of superscript digits is parsed as a multi-digit lambda argument.
 The characters `μξ` are shortcuts for nested lambdas: `μE)` is the same as `λλE))`, and `ξE)` is the same as `λλλE)))`.
 The characters `φψχ` correspond to `λμξ`, but they define _fixpoint lambdas_: the first argument refers to the anonymous function itself.
 They can be used to implement recursion.

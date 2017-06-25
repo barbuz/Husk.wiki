@@ -133,7 +133,7 @@ _The list is currently incomplete._
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
 |   `►`    | `est`     | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
-|   `◄`    | `est`     | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
+|   `◄`    | `wst`     | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function

@@ -65,7 +65,7 @@ Strings are not closed implicitly, and the shorthands `¦¨¶` are not available
 Lists have the format `[1,2,3]`, and pairs `(1,'c')`.
 
 Sometimes the type of an input value cannot be deduced unambiguously, like for an empty list, and this can affect type inference and program semantics.
-For this reason, types can be explicitly specified by prepending `:` and the type.
+For this reason, types can be explicitly specified by appending `:` and the type.
 The syntax for types is a simple prefix grammar with the following tokens:
 
 - `I` for integers, arity 0.
@@ -80,7 +80,7 @@ For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
 
 The characters `λμξφψχ` are used for _lambda abstraction_.
 If `E` is an expression, then `λE)` is an anonymous function that takes one argument and returns `E`.
-The argument can be accessed with the superscript `¹`, and the closing parenthesis is optional at end of line.
+The argument can be accessed with the superscript `⁰`, and the closing parenthesis is optional at end of line.
 With nested lambdas, we use _de Bruijn indexing_ with superscripts `⁰` through `⁹`: `⁰` is the argument of the closest lambda, `¹` the argument of the next one, and so on.
 Similarly to the line labels, a space followed by a string of superscript digits is parsed as a multi-digit lambda argument.
 The characters `μξ` are shortcuts for nested lambdas: `μE)` is the same as `λλE))`, and `ξE)` is the same as `λλλE)))`.

@@ -3,6 +3,7 @@ _The list is currently incomplete._
 
 | **Char** | **Alias** | **Name** | **Type** | **Description**
 |   ---    |   ---     |   ---    |   ---    |   ---
+|   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> y` | Compose both arguments of binary function
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list
 |          |           | `takew`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Longest prefix where function gives truthy result
@@ -138,6 +139,7 @@ _The list is currently incomplete._
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
 |   `İ`    | `dI`      | Dot I    | | Access built-in integer sequences
+|   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z)` | Like `S`, but composes on other argument
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers

@@ -80,9 +80,9 @@ For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
 
 The result of applying the main function defined in the program to the arguments provided is transformed to String and printed to Standard Output. The conversion to String is usually performed by the Haskell function `show`, but there are some exceptions:
 
-- If the type of the result is String (or equivalently [Char], a list of characters), this is printed directly without calling `show`.
-- If the type of the result is [String] (a list of Strings), the strings are joined with newlines to a single string and then printed, using the Haskell function `unlines`.
-- If the type of the result is [[String]] (a list of lists of Strings), the strings of each sublist are joined with spaces, using the Haskell function `unlines`, and then this is treated as the previous case.
+- If the type of the result is `String` (or equivalently [Char], a list of characters), this is printed directly without calling `show`.
+- If the type of the result is `[String]` (a list of Strings), the strings are joined with newlines to a single string and then printed, using the Haskell function `unlines`.
+- If the type of the result is `[[String]]` (a list of lists of Strings), the strings of each sublist are joined with spaces, using the Haskell function `unwords`, and then this is treated as the previous case.
 
 ## Lambdas
 

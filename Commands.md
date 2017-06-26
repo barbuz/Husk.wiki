@@ -106,7 +106,7 @@ _The list is currently incomplete._
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
-|   `|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
+|   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Is any of the arguments truthy?
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list

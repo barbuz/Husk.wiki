@@ -5,9 +5,9 @@ _The list is currently incomplete._
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
-|   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list
+|   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `takew`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Longest prefix where function gives truthy result
-|   `↓`    | `dow`     | `drop`   | `TInt -> [x] -> [x]` | Drop **n** elements from list
+|   `↓`    | `dow`     | `drop`   | `TInt -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
 |          |           | `dropw`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Drop longest prefix where function gives truthy result
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list

@@ -33,6 +33,7 @@ _The list is currently incomplete._
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
 |   `!`    |           | `index`  | `TInt -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TInt -> x` | `index` with flipped arguments
+|   `\`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
 |   `"`    |           | Double quote | | String delimiter
 |   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TInt` | Number of list elems where function result is truthy
 |          |           | `count`  | `(Concrete x) => x -> [x] -> TInt` | Number of occurrences of value in list
@@ -88,7 +89,9 @@ _The list is currently incomplete._
 |          |           | `select` | `(Concrete x) => [x] -> [y] -> [y]` | Filter list by another list
 |   `g`    |           | `group`  | `(Concrete x) => [x] -> [[x]]` | Group equal adjacent values
 |   `h`    |           | `init`   | `[x] -> [x]` | Remove last element
-|   `i`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
+|   `i`    |           | `d2i`    | `TDouble -> TInt` | Convert from Double to Int by rounding (round half to even)
+|          |           | `c2i`    | `TChar -> TInt` | Chars in "0123456789" return their digit value, other Chars return 0
+|          |           | `s21`    | `[TChar] -> TInt` | Return the first integer found inside the string
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition

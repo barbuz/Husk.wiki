@@ -82,6 +82,7 @@ _The list is currently incomplete._
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
+|   `U`    |           | `nubw`   | `Concrete a => [a] -> [a] | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
 |   `_`    |           | `neg`    | `(Number n) => n -> n` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments

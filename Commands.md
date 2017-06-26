@@ -40,8 +40,8 @@ _The list is currently incomplete._
 |   `%`    |           | `mod`    | `(Number n) => n -> n -> n` | Modulus of second argument by first
 |          |           | `modDI`  | `TInt -> TDouble -> TDouble` | Modulus of integer and double
 |          |           | `modID`  | `TDouble -> TInt -> TDouble` | Modulus of double and integer
-|   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | First argument if falsy, else second
-|          |           | `and'`   | `(Concrete x, Number n) => x -> x -> n` | Are both arguments truthy?
+|   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | Second argument if falsy, else first
+|          |           | `and'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Are both arguments truthy?
 |   `'`    |           | Single quote | | Character delimiter
 |   `()`   |           | Parentheses | | Group expressions
 |   `*`    |           | `mul`    | `(Number n) => n -> n -> n` | Multiply numbers
@@ -106,6 +106,8 @@ _The list is currently incomplete._
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
+|   `|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
+|          |           | `or'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Is any of the arguments truthy?
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels

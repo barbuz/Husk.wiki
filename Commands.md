@@ -87,6 +87,7 @@ _The list is currently incomplete._
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
 |   `c`    |           | `chr`    | `TInt -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TInt` | Convert character to integer
+|   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
 |   `f`    |           | `filter` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Filter list by predicate
 |          |           | `select` | `(Concrete x) => [x] -> [y] -> [y]` | Filter list by another list
 |   `g`    |           | `group`  | `(Concrete x) => [x] -> [[x]]` | Group equal adjacent values
@@ -147,6 +148,7 @@ _The list is currently incomplete._
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
 |   `İ`    | `dI`      | Dot I    | | Access built-in integer sequences
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
+|   `ė`    |           | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
@@ -160,6 +162,7 @@ _The list is currently incomplete._
 |   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
+|   `ë`    |           | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
 |   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate

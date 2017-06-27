@@ -68,7 +68,10 @@ _The list is currently incomplete._
 |   `?`    |           | `if`     | `(Concrete x) => y -> y -> x -> y` | Ternary if conditioned on third argument
 |          |           | `if2`    | `(Concrete x) => (x -> y) -> y -> x -> y` | If truthy, apply function, else give default value
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
-|   `F`    |           | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
+|   `F`    |           | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
+|          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
+|   `G`    |           | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
+|          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TInt` | Length of list
@@ -124,6 +127,7 @@ _The list is currently incomplete._
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
+|   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TInt` | Index of first occurrence, or 0 if not found
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TInt` | Index of first beginning of the sublist, or 0 if not found
@@ -132,21 +136,22 @@ _The list is currently incomplete._
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
-|   `►`    | `est`     | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
-|          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
-|   `◄`    | `wst`     | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
-|          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
-|   `İ`    | `dI`      | Dot I    | | Access built-in integer sequences
+|   `Ḟ`    | `dF`      | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
+|          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
+|   `Ġ`    | `dG`      | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
+|          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
+|   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
+|   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
-|   `ṁ`    | `dm`      | `cmap`    | `(x -> [y]) -> [x] -> [y]` | Map function over list and concat the result
-|          |           | `smap`    | `(Number n) => (x -> n) -> [x] -> n` | Map function over list and sum the result
-|          |           | `cmapr`   | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
-|          |           | `smapr`   | `(Number n) => [x -> n] -> x -> n` | Map list of functions over value and sum the result
+|   `ṁ`    | `dm`      | `cmap`   | `(x -> [y]) -> [x] -> [y]` | Map function over list and concat the result
+|          |           | `smap`   | `(Number n) => (x -> n) -> [x] -> n` | Map function over list and sum the result
+|          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
+|          |           | `smapr`  | `(Number n) => [x -> n] -> x -> n` | Map list of functions over value and sum the result
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
@@ -159,10 +164,8 @@ _The list is currently incomplete._
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
-|   `«`    | `ll`      | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
-|          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
-|   `»`    | `rr`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
-|          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
+|   `«`    | `ll`      | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
+|   `»`    | `rr`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 
 ## Modifier functions
 

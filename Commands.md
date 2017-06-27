@@ -83,7 +83,7 @@ _The list is currently incomplete._
 |   `N`    |           | `nats`   | `(Number n) => [n]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
-|   `R`    |           | `replic` | `TInt -> a -> [a] | List composed by a given number of copies of a value
+|   `R`    |           | `replic` | `TInt -> a -> [a]` | List composed by a given number of copies of a value
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows

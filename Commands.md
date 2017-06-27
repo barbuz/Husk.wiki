@@ -79,6 +79,7 @@ _The list is currently incomplete._
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TInt` | Length of list
 |          |           | `nlen`   | `(Number n) => n -> TInt` | Length of string representation
+|   `M`    |           | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
 |   `N`    |           | `nats`   | `(Number n) => [n]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
@@ -152,6 +153,7 @@ _The list is currently incomplete._
 |   `Ġ`    | `dG`      | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
+|   `M`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
 |   `ė`    |           | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
@@ -175,9 +177,8 @@ _The list is currently incomplete._
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
-|   `«`    | `ll`      | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
-|   `»`    | `rr`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
-
+|   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps
+|   `»`    | `rr`      | `mapacR`   | `(y -> x -> x) -> (y -> x -> z) -> x -> [y] -> [z]` | Scanr over a list with the first function, but results are produced by applying the second function to intermediate steps
 ## Modifier functions
 
 This is the list of functions applied to overflowing line labels:

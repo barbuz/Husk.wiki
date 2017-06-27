@@ -76,6 +76,14 @@ The syntax for types is a simple prefix grammar with the following tokens:
 
 For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
 
+## Output
+
+The result of applying the main function defined in the program to the arguments provided is transformed to String and printed to Standard Output. The conversion to String is usually performed by the Haskell function `show`, but there are some exceptions:
+
+- If the type of the result is `String` (or equivalently [Char], a list of characters), this is printed directly without calling `show`.
+- If the type of the result is `[String]` (a list of Strings), the strings are joined with newlines to a single string and then printed, using the Haskell function `unlines`.
+- If the type of the result is `[[String]]` (a list of lists of Strings), the strings of each sublist are joined with spaces, using the Haskell function `unwords`, and then this is treated as the previous case.
+
 ## Lambdas
 
 The characters `λμξφψχ` are used for _lambda abstraction_.
@@ -95,7 +103,7 @@ Thus the line `λ³"Hello"` is equivalent to `λλλ³"Hello"`, and the `³` ref
 
 Most Husk built-ins are one character long, and denote functions.
 For example, as mentioned above, `_` is the negation function.
-The list of built-ins can be found on its own Wiki page.
+The list of built-ins can be found on [its own Wiki page](https://github.com/barbuz/Husk/wiki/Commands).
 
 ## Source formats
 

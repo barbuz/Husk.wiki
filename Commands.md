@@ -5,9 +5,11 @@ _The list is currently incomplete._
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
-|   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list
+|   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
+|          |           | `take2`  | `[x] -> TInt -> [x]` | Flipped version of `take`
 |          |           | `takew`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Longest prefix where function gives truthy result
-|   `↓`    | `dow`     | `drop`   | `TInt -> [x] -> [x]` | Drop **n** elements from list
+|   `↓`    | `dow`     | `drop`   | `TInt -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
+|          |           | `drop2`  | `[x] -> TInt -> [x]` | Flipped version of `drop`
 |          |           | `dropw`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Drop longest prefix where function gives truthy result
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list
@@ -33,14 +35,15 @@ _The list is currently incomplete._
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
 |   `!`    |           | `index`  | `TInt -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TInt -> x` | `index` with flipped arguments
+|   `\`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
 |   `"`    |           | Double quote | | String delimiter
 |   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TInt` | Number of list elems where function result is truthy
 |          |           | `count`  | `(Concrete x) => x -> [x] -> TInt` | Number of occurrences of value in list
 |   `%`    |           | `mod`    | `(Number n) => n -> n -> n` | Modulus of second argument by first
 |          |           | `modDI`  | `TInt -> TDouble -> TDouble` | Modulus of integer and double
 |          |           | `modID`  | `TDouble -> TInt -> TDouble` | Modulus of double and integer
-|   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | First argument if falsy, else second
-|          |           | `and'`   | `(Concrete x, Number n) => x -> x -> n` | Are both arguments truthy?
+|   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | Second argument if falsy, else first
+|          |           | `and'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Are both arguments truthy?
 |   `'`    |           | Single quote | | Character delimiter
 |   `()`   |           | Parentheses | | Group expressions
 |   `*`    |           | `mul`    | `(Number n) => n -> n -> n` | Multiply numbers
@@ -82,16 +85,20 @@ _The list is currently incomplete._
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
+|   `U`    |           | `nubw`   | `Concrete a => [a] -> [a] | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
 |   `_`    |           | `neg`    | `(Number n) => n -> n` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
 |   `c`    |           | `chr`    | `TInt -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TInt` | Convert character to integer
+|   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
 |   `f`    |           | `filter` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Filter list by predicate
 |          |           | `select` | `(Concrete x) => [x] -> [y] -> [y]` | Filter list by another list
 |   `g`    |           | `group`  | `(Concrete x) => [x] -> [[x]]` | Group equal adjacent values
 |   `h`    |           | `init`   | `[x] -> [x]` | Remove last element
-|   `i`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
+|   `i`    |           | `d2i`    | `TDouble -> TInt` | Convert from Double to Int by rounding (round half to even)
+|          |           | `c2i`    | `TChar -> TInt` | Chars in "0123456789" return their digit value, other Chars return 0
+|          |           | `s21`    | `[TChar] -> TInt` | Return the first integer found inside the string
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
@@ -106,6 +113,8 @@ _The list is currently incomplete._
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
+|   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
+|          |           | `or'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Is any of the arguments truthy?
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
@@ -145,6 +154,7 @@ _The list is currently incomplete._
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
+|   `ė`    |           | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
@@ -158,6 +168,7 @@ _The list is currently incomplete._
 |   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
+|   `ë`    |           | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
 |   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate

@@ -143,6 +143,7 @@ _The list is currently incomplete._
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TInt` | Index of first occurrence, or 0 if not found
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TInt` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
+|   `´`    | `acu`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
@@ -168,7 +169,7 @@ _The list is currently incomplete._
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
-|   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
+|   `¨`    | `die`     | Compressed string |  | Delimiter for compressed strings
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
 |   `ë`    |           | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements

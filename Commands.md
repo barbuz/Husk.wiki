@@ -22,7 +22,7 @@ _The list is currently incomplete._
 |          |           | `succN`  | `(Number n) => n -> n` | Increment number
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
-|   `¦`    | `bar`     | `divds`  | `(Number n) => n -> n -> TInt` | Does second argument divide first
+|   `¦`    | `bar`     | `divds`  | `(Number n) => n -> n -> TInt` | Does first argument divide the second
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TInt` | Less than or equal

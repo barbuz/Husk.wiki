@@ -42,8 +42,8 @@ In reality, things are a bit more subtle and the guessing happens during type in
 
 ### Numbers
 
-A sequence of digits is interpreted as an integer or float (its type is nondeterministic).
-If the sequence contains a period, it is interpreted as a floating point number.
+A sequence of digits is interpreted as a number.
+If the sequence contains a period, it is interpreted as a floating point number, and if not, it is an integer.
 Multiple consecutive numbers must be separated by spaces.
 There are no negative number literals, so to get a negative number, use the negation function `_`.
 
@@ -68,21 +68,21 @@ Sometimes the type of an input value cannot be deduced unambiguously, like for a
 For this reason, types can be explicitly specified by appending `:` and the type.
 The syntax for types is a simple prefix grammar with the following tokens:
 
-- `I` for integers, arity 0.
-- `D` for floats, arity 0.
+- `N` for numbers, arity 0.
 - `C` for chars, arity 0.
 - `L` for lists, arity 1.
 - `P` for pairs, arity 2.
 
-For example, an empty list of integer-string pairs is denoted by `[]:LPILC`.
+For example, an empty list of number-string pairs is denoted by `[]:LPNLC`.
 
 ## Output
 
-The result of applying the main function defined in the program to the arguments provided is transformed to String and printed to Standard Output. The conversion to String is usually performed by the Haskell function `show`, but there are some exceptions:
+The result of applying the main function defined in the program to the arguments provided is converted to a string and printed to Standard Output.
+The conversion is usually performed by the Haskell function `show`, but there are some exceptions:
 
-- If the type of the result is `String` (or equivalently [Char], a list of characters), this is printed directly without calling `show`.
-- If the type of the result is `[String]` (a list of Strings), the strings are joined with newlines to a single string and then printed, using the Haskell function `unlines`.
-- If the type of the result is `[[String]]` (a list of lists of Strings), the strings of each sublist are joined with spaces, using the Haskell function `unwords`, and then this is treated as the previous case.
+- If the type of the result is `String` (or equivalently `[Char]`, a list of characters), this is printed directly without calling `show`.
+- If the type of the result is `[String]` (a list of strings), the strings are joined with newlines to a single string and then printed, using the Haskell function `unlines`.
+- If the type of the result is `[[String]]` (a list of lists of strings), the strings of each sublist are joined with spaces, using the Haskell function `unwords`, and then this is treated as the previous case.
 
 ## Lambdas
 

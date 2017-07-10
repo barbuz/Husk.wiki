@@ -5,69 +5,61 @@ _The list is currently incomplete._
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
-|   `↑`    | `up`      | `take`   | `TInt -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
-|          |           | `take2`  | `[x] -> TInt -> [x]` | Flipped version of `take`
+|   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
+|          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
 |          |           | `takew`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Longest prefix where function gives truthy result
-|   `↓`    | `dow`     | `drop`   | `TInt -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
-|          |           | `drop2`  | `[x] -> TInt -> [x]` | Flipped version of `drop`
+|   `↓`    | `dow`     | `drop`   | `TNum -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
+|          |           | `drop2`  | `[x] -> TNum -> [x]` | Flipped version of `drop`
 |          |           | `dropw`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Drop longest prefix where function gives truthy result
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list
 |   `←`    | `lft`     | `head`   | `[x] -> x` | First value of a list
 |          |           | `fst`    | `(x, y) -> x` | Left value of a pair
-|          |           | `predN`  | `(Number n) => n -> n` | Decrement number
+|          |           | `predN`  | `TNum -> TNum` | Decrement number
 |          |           | `predC`  | `TChar -> TChar` | Decrement character
 |   `→`    | `rgt`     | `last`   | `[x] -> x` | Last value of a list
 |          |           | `snd`    | `(x, y) -> y` | Right value of a pair
-|          |           | `succN`  | `(Number n) => n -> n` | Increment number
+|          |           | `succN`  | `TNum -> TNum` | Increment number
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
-|   `¦`    | `bar`     | `divds`  | `(Number n) => n -> n -> TInt` | Does second argument divide first
+|   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does second argument divide first
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
-|   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TInt` | Less than or equal
-|   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TInt` | Greater than or equal
+|   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
+|   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
-|   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TInt` | Not equal
-|   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TInt` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
-|   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TInt` | Negation of truthiness
-|   `÷`    | `div`     | `idiv`   | `(Number m, Number n) => m -> n -> TInt` | Integer division
+|   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TNum` | Not equal
+|   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
+|   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TNum` | Negation of truthiness
+|   `÷`    | `div`     | `idiv`   | `TNum -> TNum -> TNum` | Integer division
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
-|   `!`    |           | `index`  | `TInt -> [x] -> x` | Value at modular index
-|          |           | `index2` | `[x] -> TInt -> x` | `index` with flipped arguments
-|   `\`    |           | `inv`    | `(Number n) => n -> n` | Reciprocal number
+|   `!`    |           | `index`  | `TNum -> [x] -> x` | Value at modular index
+|          |           | `index2` | `[x] -> TNum -> x` | `index` with flipped arguments
+|   `\`    |           | `inv`    | `TNum -> TNum` | Reciprocal number
 |   `"`    |           | Double quote | | String delimiter
-|   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TInt` | Number of list elems where function result is truthy
-|          |           | `count`  | `(Concrete x) => x -> [x] -> TInt` | Number of occurrences of value in list
-|   `%`    |           | `mod`    | `(Number n) => n -> n -> n` | Modulus of second argument by first
-|          |           | `modDI`  | `TInt -> TDouble -> TDouble` | Modulus of integer and double
-|          |           | `modID`  | `TDouble -> TInt -> TDouble` | Modulus of double and integer
+|   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TNum` | Number of list elems where function result is truthy
+|          |           | `count`  | `(Concrete x) => x -> [x] -> TNum` | Number of occurrences of value in list
+|   `%`    |           | `mod`    | `TNum -> TNum -> TNum` | Modulus of second argument by first
 |   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | Second argument if falsy, else first
-|          |           | `and'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Are both arguments truthy?
+|          |           | `and'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Are both arguments truthy?
 |   `'`    |           | Single quote | | Character delimiter
 |   `()`   |           | Parentheses | | Group expressions
-|   `*`    |           | `mul`    | `(Number n) => n -> n -> n` | Multiply numbers
-|          |           | `mulDI`  | `TInt -> TDouble -> TDouble` | Multiply integer and double
-|          |           | `mulID`  | `TDouble -> TInt -> TDouble` | Multiply double and integer
-|   `+`    |           | `add`    | `(Number n) => n -> n -> n` | Add numbers
-|          |           | `addDI`  | `TInt -> TDouble -> TDouble` | Add integer and double
-|          |           | `addID`  | `TDouble -> TInt -> TDouble` | Add double and integer
+|   `*`    |           | `mul`    | `TNum -> TNum -> TNum` | Multiply numbers
+|   `+`    |           | `add`    | `TNum -> TNum -> TNum` | Add numbers
 |          |           | `cat`    | `[x] -> [x] -> [x]` | Concatenate lists
 |   `,`    |           | `pair`   | `x -> y -> (x, y)` | Construct pair
-|   `-`    |           | `sub`    | `(Number n) => n -> n -> n` | Subtract first argument from second
-|          |           | `subDI`  | `TInt -> TDouble -> TDouble` | Subtract integer from double
-|          |           | `addID`  | `TDouble -> TInt -> TDouble` | Subtract double from integer
+|   `-`    |           | `sub`    | `TNum -> TNum -> TNum` | Subtract first argument from second
 |          |           | `diffl`  | `(Concrete x) => [×] -> [x] -> [x]` | List difference
 |          |           | `del`    | `(Concrete x) => x -> [x] -> [x]` | Remove first occurrence of element from list
 |   `.`    |           | Decimal point | | Used in floating point literals
-|   `/`    |           | `div`    | `(Number m, Number n) => m -> n -> TDouble` | Floating point division
+|   `/`    |           | `div`    | `TNum -> TNum -> TNum` | Floating point division
 |  `0`-`9` |           | Digits   | | Used in numeric literals
 |   `:`    |           | `cons`   | `x -> [x] -> [x]` | Prepend a value to a list
 |          |           | `snoc`   | `[x] -> x -> [x]` | Append a value to a list
 |   `;`    |           | `pure`   | `x -> [x]` | Create singleton list
-|   `<`    |           | `lt`     | `(Concrete x) => x -> x -> TInt` | Less than
-|   `=`    |           | `eq`     | `(Concrete x) => x -> x -> TInt` | Equals
-|   `>`    |           | `gt`     | `(Concrete x) => x -> x -> TInt` | Greater than
+|   `<`    |           | `lt`     | `(Concrete x) => x -> x -> TNum` | Less than
+|   `=`    |           | `eq`     | `(Concrete x) => x -> x -> TNum` | Equals
+|   `>`    |           | `gt`     | `(Concrete x) => x -> x -> TNum` | Greater than
 |   `?`    |           | `if`     | `(Concrete x) => y -> y -> x -> y` | Ternary if conditioned on third argument
 |          |           | `if2`    | `(Concrete x) => (x -> y) -> y -> x -> y` | If truthy, apply function, else give default value
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
@@ -77,9 +69,9 @@ _The list is currently incomplete._
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
-|   `L`    |           | `len`    | `[x] -> TInt` | Length of list
-|          |           | `nlen`   | `(Number n) => n -> TInt` | Length of string representation
-|   `N`    |           | `nats`   | `(Number n) => [n]` | Infinite list of natural numbers
+|   `L`    |           | `len`    | `[x] -> TNum` | Length of list
+|          |           | `nlen`   | `TNum -> TNum` | Length of string representation
+|   `N`    |           | `nats`   | `[TNum]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
@@ -87,25 +79,25 @@ _The list is currently incomplete._
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a] | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
-|   `_`    |           | `neg`    | `(Number n) => n -> n` | Negate a number
+|   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
-|   `c`    |           | `chr`    | `TInt -> TChar` | Convert integer to character
-|          |           | `ord`    | `TChar -> TInt` | Convert character to integer
+|   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
+|          |           | `ord`    | `TChar -> TNum` | Convert character to integer
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
 |   `f`    |           | `filter` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Filter list by predicate
 |          |           | `select` | `(Concrete x) => [x] -> [y] -> [y]` | Filter list by another list
 |   `g`    |           | `group`  | `(Concrete x) => [x] -> [[x]]` | Group equal adjacent values
 |   `h`    |           | `init`   | `[x] -> [x]` | Remove last element
-|   `i`    |           | `d2i`    | `TDouble -> TInt` | Convert from Double to Int by rounding (round half to even)
-|          |           | `c2i`    | `TChar -> TInt` | Chars in "0123456789" return their digit value, other Chars return 0
-|          |           | `s21`    | `[TChar] -> TInt` | Return the first integer found inside the string
+|   `i`    |           | `d2i`    | `TDouble -> TNum` | Convert from Double to Int by rounding (round half to even)
+|          |           | `c2i`    | `TChar -> TNum` | Chars in "0123456789" return their digit value, other Chars return 0
+|          |           | `s21`    | `[TChar] -> TNum` | Return the first integer found inside the string
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
 |          |           | `com2`   | `(z -> u) -> (x -> y -> z) -> x -> y -> u` | Binary composition
 |          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
 |          |           | `com4`   | `(v -> w) -> (x -> y -> z -> u -> v) -> x -> y -> z -> u -> w` | Quaternary composition
-|   `p`    |           | `pfac`   | `TInt -> [TInt]` | Prime factorization
+|   `p`    |           | `pfac`   | `TNum -> [TNum]` | Prime factorization
 |   `r`    |           | `read`   | `(Concrete x) => [TChar] -> x` | Convert string to value
 |   `s`    |           | `show`   | `(Concrete x) => x -> [TChar]` | Convert value to string
 |   `t`    |           | `tail`   | `[x] -> [x]` | Remove first element
@@ -114,7 +106,7 @@ _The list is currently incomplete._
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
-|          |           | `or'`   | `(Concrete x, Concrete y, Number n) => x -> y -> n` | Is any of the arguments truthy?
+|          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
@@ -123,12 +115,11 @@ _The list is currently incomplete._
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
 |   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> b` | Check if all elements satisfy the predicate
-|   `Π`    | `Pi`      | `prod`   | `(Number n) => [n] -> n` | Product of list
-|          |           | `fact`   | `(Number n) => n -> n` | Factorial
+|   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
+|          |           | `fact`   | `TNum -> TNum` | Factorial
 |          |           | `cartes` | `[[x]] -> [[x]]` | Cartesian product
-|   `Σ`    | `Sig`     | `sum`    | `(Number n) => [n] -> n` | Sum of list
-|          |           | `trianI` | `TInt -> TInt` | Triangular number (integer)
-|          |           | `trianD` | `TDouble -> TDouble` | Triangular number (float)
+|   `Σ`    | `Sig`     | `sum`    | `[TNum] -> TNum` | Sum of list
+|          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
@@ -138,8 +129,8 @@ _The list is currently incomplete._
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
 |   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
-|   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TInt` | Index of first occurrence, or 0 if not found
-|          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TInt` | Index of first beginning of the sublist, or 0 if not found
+|   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
+|          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
 |   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
@@ -159,9 +150,9 @@ _The list is currently incomplete._
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
 |   `ṁ`    | `dm`      | `cmap`   | `(x -> [y]) -> [x] -> [y]` | Map function over list and concat the result
-|          |           | `smap`   | `(Number n) => (x -> n) -> [x] -> n` | Map function over list and sum the result
+|          |           | `smap`   | `(x -> TNum) -> [x] -> TNum` | Map function over list and sum the result
 |          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
-|          |           | `smapr`  | `(Number n) => [x -> n] -> x -> n` | Map list of functions over value and sum the result
+|          |           | `smapr`  | `[x -> TNum] -> x -> TNum` | Map list of functions over value and sum the result
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.

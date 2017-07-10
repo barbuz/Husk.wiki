@@ -22,7 +22,7 @@ _The list is currently incomplete._
 |          |           | `succN`  | `TNum -> TNum` | Increment number
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
-|   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does second argument divide first
+|   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
@@ -74,6 +74,7 @@ _The list is currently incomplete._
 |   `N`    |           | `nats`   | `[TNum]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
+|   `R`    |           | `replic` | `TInt -> a -> [a]` | List composed by a given number of copies of a value
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
@@ -132,6 +133,7 @@ _The list is currently incomplete._
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
+|   `´`    | `acu`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
@@ -143,6 +145,7 @@ _The list is currently incomplete._
 |   `Ġ`    | `dG`      | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
+|   `M`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
 |   `ė`    |           | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
@@ -156,7 +159,7 @@ _The list is currently incomplete._
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
-|   `¨`    | `die`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
+|   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
 |   `ë`    |           | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
@@ -166,8 +169,8 @@ _The list is currently incomplete._
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
-|   `«`    | `ll`      | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
-|   `»`    | `rr`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
+|   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps
+|   `»`    | `rr`      | `mapacR`   | `(y -> x -> x) -> (y -> x -> z) -> x -> [y] -> [z]` | Scanr over a list with the first function, but results are produced by applying the second function to intermediate steps
 
 ## Modifier functions
 

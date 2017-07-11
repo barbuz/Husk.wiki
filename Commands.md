@@ -27,6 +27,7 @@ _The list is currently incomplete._
 |   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
+|   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
 |   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TNum` | Not equal
 |   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
@@ -75,6 +76,7 @@ _The list is currently incomplete._
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
 |   `R`    |           | `replic` | `TInt -> a -> [a]` | List composed by a given number of copies of a value
+|          |           | `replif` | `a -> TInt -> [a]` | `replic` with flipped arguments
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
@@ -82,6 +84,7 @@ _The list is currently incomplete._
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
+|   `a`    |           | `abs`    | `TNum -> TNum` | Absolute value
 |   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
@@ -131,6 +134,7 @@ _The list is currently incomplete._
 |   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
+|          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
 |   `´`    | `acu`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")

@@ -34,11 +34,29 @@ Husk has the following _typeclasses_:
 
 * The class of concrete types, `Concrete`. Atomic types are concrete, and lists and pairs of concrete types are concrete.
 * The class of vectorizable types, `Vect`. The constraint `Vect a b x y` means that `x` is a nested list of `a`s and `y` is a nested list of `b`s of the same nesting depth.
+* The class of bi-vectorizable types, `Vect2`. The constraint `Vect a b c x y z` means that `x` is a nested list of `a`s, `y` is a nested list of `b`s and `z` is a nested list of `c`s, and the nesting depth of `z` equals the maximum of that of `x` and `y`. It also requires that `a` and `b` are not list types.
 
 Some built-in functions have typeclass-constrained types.
 For example, the equality-testing function `eq` has type `(Concrete x) => x -> x -> TNum`.
 This means that for any type `x` in the class `Concrete`, the function `eq` can have type `x -> x -> TNum`.
 For example, you can call `eq` on two lists of numbers, since `[TNum]` is a concrete type, but not on two lists of functions, or a character and a number.
+
+Vectorization is performed with the built-in function `vec`, which has type `Vect a b x y => (a -> b) -> (x -> y)`.
+You should think of `vec` as a composition of an indeterminate number of `map`s: it takes a function from `a` to `b` and maps it zero or more layers deep in a nested list.
+The nesting depth is not necessarily determined by the function.
+For example, take the length function `len`, which has type `[a] -> TNum`.
+Then `vec len` has type `Vect [a] TNum x y => x -> y`.
+Given a nested list of type `[[[TNum]]]`, the result can be of type `TNum`, `[TNum]` or `[[TNum]]`, depending on which nesting level the length function is mapped over.
+The type inference engine will choose an interpretation that fits together with the rest of the program, if possible.
+
+Binary vectorization is done with the function `vec2`, which has type `Vect2 a b c x y z => (a -> b -> c) -> x -> y -> z` and is a bit more complex than `vec`.
+It takes a binary function `f` of type `a -> b -> c` and returns a new binary function that distributes `f` over nested lists of `a`s and `b`s.
+As an example, consider `vect add`, where `add` is the numeric addition function of type `TNum -> TNum -> TNum`.
+Given two matrices of type `[[TNum]]`, `vec2 add` adds them element-wise.
+Given a matrix and a vector of type `[TNum]`, it adds the vector to every row of the matrix element-wise.
+Given a matrix and a numbet of type `TNum`, it adds the number to each element of the matrix.
+In general, if one argument is nested less deeply than the other, it is distributed over it; if they have the same nesting depth, they are zipped together.
+For now, `vec2` can only be used on functions that don't take lists as arguments, as it simplifies type inference greatly.
 
 ## Nondeterministic types
 

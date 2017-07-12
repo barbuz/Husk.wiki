@@ -24,7 +24,8 @@ _The list is currently incomplete._
 |   `\n`   |           | Newline  | | Separates lines in program
 |   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
-|   `‡`    | `ddg`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
+|   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
+|   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
@@ -137,7 +138,7 @@ _The list is currently incomplete._
 |          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
-|   `´`    | `acu`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
+|   `´`    | `acu`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values

@@ -4,6 +4,7 @@ _The list is currently incomplete._
 | **Char** | **Alias** | **Name** | **Type** | **Description**
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
+|   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
@@ -26,6 +27,7 @@ _The list is currently incomplete._
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
+|   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
@@ -67,6 +69,7 @@ _The list is currently incomplete._
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
 |   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
 |          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
+|   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
@@ -83,8 +86,9 @@ _The list is currently incomplete._
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
-|   `U`    |           | `nubw`   | `Concrete a => [a] -> [a] | Longest prefix of a list with all unique elements
+|   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
+|   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
 |   `a`    |           | `abs`    | `TNum -> TNum` | Absolute value
@@ -178,6 +182,7 @@ _The list is currently incomplete._
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
+|   `□`    | `squ`     | `square` | `TNum -> TNum` | Raise to second power
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
 |   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps

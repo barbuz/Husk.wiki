@@ -65,9 +65,11 @@ _The list is currently incomplete._
 |   `?`    |           | `if`     | `(Concrete x) => y -> y -> x -> y` | Ternary if conditioned on third argument
 |          |           | `if2`    | `(Concrete x) => (x -> y) -> y -> x -> y` | If truthy, apply function, else give default value
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
-|   `F`    | `dF`      | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
+|   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
+|          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
+|   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
-|   `G`    | `dG`      | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
+|   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
@@ -88,6 +90,8 @@ _The list is currently incomplete._
 |   `a`    |           | `abs`    | `TNum -> TNum` | Absolute value
 |   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
+|   `d`    |           | `base10` | `TNum -> [TNum]` | Base-10 digits
+|          |           | `abas10` | `[TNum] -> TNum` | Interpret in base 10
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
 |   `f`    |           | `filter` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Filter list by predicate
 |          |           | `select` | `(Concrete x) => [x] -> [y] -> [y]` | Filter list by another list
@@ -145,15 +149,17 @@ _The list is currently incomplete._
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
-|   `Ḟ`    |           | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
+|   `Ḟ`    | `dF`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
-|   `Ġ`    |           | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
+|   `Ġ`    | `dG`      | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
-|   `ė`    |           | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
+|   `ḋ`    | `dd`      | `base2`  | `TNum -> [TNum]` | Binary digits
+|          |           | `abase2` | `[TNum] -> TNum` | Interpret in base 2
+|   `ė`    | `de`      | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
@@ -167,7 +173,7 @@ _The list is currently incomplete._
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings
 |   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
-|   `ë`    |           | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
+|   `ë`    | `De`      | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
 |   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate

@@ -25,6 +25,8 @@ _The list is currently incomplete._
 |   `\n`   |           | Newline  | | Separates lines in program
 |   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
+|          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
+|          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
@@ -140,7 +142,8 @@ _The list is currently incomplete._
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
-|   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find fixed point by iterating
+|   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic point by iterating
+|          |           | `fixpL   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
 |          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments

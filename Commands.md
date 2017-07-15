@@ -25,8 +25,8 @@ _The list is currently incomplete._
 |   `\n`   |           | Newline  | | Separates lines in program
 |   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
-|          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
 |          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
+|          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
@@ -71,12 +71,16 @@ _The list is currently incomplete._
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
 |   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
 |          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
+|   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Substrings of length **n**. Overlapping if **n>0**, non-overlapping if **n<0**
+|          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut into substrings of given lengths. Non-overlapping if positive, non-overlapping if negative
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
 |   `I`    |           | `id`     | `x -> x` | Identity function
+|   `J`    |           | `join`   | `[x] -> [[x]] -> [x]` | Join by a list
+|          |           | `join'`  | `x -> [[x]] -> [x]` | Join by an element
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TNum` | Length of list
 |          |           | `nlen`   | `TNum -> TNum` | Length of string representation

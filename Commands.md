@@ -71,8 +71,8 @@ _The list is currently incomplete._
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
 |   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
 |          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
-|   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Substrings of length **n**. Overlapping if **n>0**, non-overlapping if **n<0**
-|          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut into substrings of given lengths. Non-overlapping if positive, non-overlapping if negative
+|   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Cut into sublists of given length. Negative **n** counts lengths from the end.
+|          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
@@ -94,6 +94,7 @@ _The list is currently incomplete._
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
+|   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
@@ -166,8 +167,11 @@ _The list is currently incomplete._
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
+|   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
+|   `Ẋ`    | `dX`      | `mapad2` | `(x -> x -> y) -> [x] -> [y]` | Map over pairs of adjacent values
+|          |           | `mapad3` | `(x -> x -> x -> y) -> [x] -> [y]` | Map over triples of adjacent values
 |   `ḋ`    | `dd`      | `base2`  | `TNum -> [TNum]` | Binary digits
 |          |           | `abase2` | `[TNum] -> TNum` | Interpret in base 2
 |   `ė`    | `de`      | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements

@@ -93,7 +93,7 @@ _The list is currently incomplete._
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
-|   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> b` | Check if any element satisfies the predicate
+|   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
@@ -134,7 +134,7 @@ _The list is currently incomplete._
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
-|   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> b` | Check if all elements satisfy the predicate
+|   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Check if all elements satisfy predicate, return 1/0
 |   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
 |          |           | `fact`   | `TNum -> TNum` | Factorial
 |          |           | `cartes` | `[[x]] -> [[x]]` | Cartesian product

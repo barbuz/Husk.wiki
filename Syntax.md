@@ -44,7 +44,10 @@ In reality, things are a bit more subtle and the guessing happens during type in
 
 A sequence of digits is interpreted as a number.
 If the sequence contains a period, it is interpreted as a floating point number, and if not, it is an integer.
-Multiple consecutive numbers must be separated by spaces.
+A period with no leading digit sequence is interpreted as `0.`, and a period with no trailing digit sequence is interpreted as `.5`.
+In particular, a lone `.` is equivalent to `0.5`.
+Parsing is done greedily from left to right, so `.1.2.` is parsed as `0.1 0.2 0.5`, while `1.2.` is parsed as `1.2 0.5`.
+Multiple consecutive numbers may be separated by spaces if needed.
 There are no negative number literals, so to get a negative number, use the negation function `_`.
 
 ### Characters

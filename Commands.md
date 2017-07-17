@@ -38,6 +38,7 @@ _The list is currently incomplete._
 |   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
 |   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TNum` | Negation of truthiness
 |   `÷`    | `div`     | `idiv`   | `TNum -> TNum -> TNum` | Integer division
+|   `×`    | `eks`     | `mix`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Function applied to all pairs drawn from the lists
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
 |   `!`    |           | `index`  | `TNum -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TNum -> x` | `index` with flipped arguments

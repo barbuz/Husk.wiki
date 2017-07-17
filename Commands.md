@@ -104,7 +104,6 @@ _The list is currently incomplete._
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
 |          |           | `chrL`   | `[TNum] -> [TChar]` | Convert list of codepoints to string
 |          |           | `ordL`   | `[TChar] -> [TNum]` | Convert string to list of codepoints
-
 |   `d`    |           | `base10` | `TNum -> [TNum]` | Base-10 digits
 |          |           | `abas10` | `[TNum] -> TNum` | Interpret in base 10
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
@@ -152,7 +151,7 @@ _The list is currently incomplete._
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
 |   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic point by iterating
-|          |           | `fixpL   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
+|          |           | `fixpL`   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `£`    | `gbp`     | `oelem`  | `(Concrete x) => [x] -> x -> TNum` | Like `elem`, but the list is supposed to be sorted
 |          |           | `oelem'` | `(Concrete x) => x -> [x] -> TNum` | `oelem` with flipped arguments

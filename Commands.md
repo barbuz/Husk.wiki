@@ -5,6 +5,7 @@ _The list is currently incomplete._
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2
+|          |           | `islowr` | `TChar -> TNum` | Is it a lowercase letter
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
@@ -30,9 +31,12 @@ _The list is currently incomplete._
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
+|          |           | `isalph` | `TChar -> TNum` | Is it a letter
 |   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
+|          |           | `isdigt` | `TChar -> TNum` | Is it a digit
+|   `∫`    | `int`     | `cumsum` | `[TNum] -> [TNum]` | Cumulative sum
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
 |   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TNum` | Not equal
 |   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
@@ -43,6 +47,7 @@ _The list is currently incomplete._
 |   `!`    |           | `index`  | `TNum -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TNum -> x` | `index` with flipped arguments
 |   `\`    |           | `inv`    | `TNum -> TNum` | Reciprocal number
+|          |           | `swcase` | `TChar -> TChar` | Swap case
 |   `"`    |           | Double quote | | String delimiter
 |   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TNum` | Number of list elems where function result is truthy
 |          |           | `count`  | `(Concrete x) => x -> [x] -> TNum` | Number of occurrences of value in list
@@ -75,6 +80,7 @@ _The list is currently incomplete._
 |   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Cut into sublists of given length. Negative **n** counts lengths from the end.
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
+|          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
@@ -88,6 +94,7 @@ _The list is currently incomplete._
 |   `N`    |           | `nats`   | `[TNum]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
+|   `Q`    |           | `slices` | `[a] -> [[a]]` | All contiguous sublists
 |   `R`    |           | `replic` | `TInt -> a -> [a]` | List composed by a given number of copies of a value
 |          |           | `replif` | `a -> TInt -> [a]` | `replic` with flipped arguments
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
@@ -98,8 +105,10 @@ _The list is currently incomplete._
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
+|          |           | `tolowr` | `TChar -> TChar` | Covert to lowercase
 | `` ` ``  |           | `flip`   | `(x -> y -> z) -> y -> x -> z` | Invert order of arguments
 |   `a`    |           | `abs`    | `TNum -> TNum` | Absolute value
+|          |           | `touppr` | `TChar -> TChar` | Convert to uppercase
 |   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
 |   `d`    |           | `base10` | `TNum -> [TNum]` | Base-10 digits
@@ -151,6 +160,7 @@ _The list is currently incomplete._
 |   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic point by iterating
 |          |           | `fixpL   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
+|   `¢`    | `cnt`     | `cycle`  | `[x] -> [x]` | Repeat list infinitely
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
 |          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
@@ -169,6 +179,9 @@ _The list is currently incomplete._
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences
+|   `Ṙ`    | `dR`      | `clone`  | `TNum -> [x] -> [x]` | Replicate each element by given number
+|          |           | `clone'` | `[x] -> TNum -> [x]` | `clone` with flipped arguments
+|          |           | `clones` | `[TNum] -> [x] -> [x]` | Replicate each element by corresponding number
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
 |   `Ẋ`    | `dX`      | `mapad2` | `(x -> x -> y) -> [x] -> [y]` | Map over pairs of adjacent values
@@ -195,6 +208,7 @@ _The list is currently incomplete._
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
 |   `□`    | `squ`     | `square` | `TNum -> TNum` | Raise to second power
+|          |           | `isanum` | Is it alphanumeric
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
 |   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps

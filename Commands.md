@@ -142,6 +142,10 @@ _The list is currently incomplete._
 |   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
+|   `⌈`    | `lce`     | `ceil`   | `TNum -> TNum` | Ceiling function
+|   `⌉`    | `rce`     | `lcm`    | `TNum -> TNum -> TNum` | Lowest common multiple
+|   `⌊`    | `lfl`     | `floor`  | `TNum -> TNum` | Floor function
+|   `⌋`    | `rfl`     | `gcd`    | `TNum -> TNum -> TNum` | Greatest common divisor
 |   `Γ`    | `Gam`     | `list`   | `y -> (x -> [x] -> y) -> [x] -> y` | Pattern match on list
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
@@ -153,6 +157,7 @@ _The list is currently incomplete._
 |   `Σ`    | `Sig`     | `sum`    | `[TNum] -> TNum` | Sum of list
 |          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
+|   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function

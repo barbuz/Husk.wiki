@@ -111,6 +111,8 @@ _The list is currently incomplete._
 |          |           | `touppr` | `TChar -> TChar` | Convert to uppercase
 |   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
+|          |           | `chrL`   | `[TNum] -> [TChar]` | Convert list of codepoints to string
+|          |           | `ordL`   | `[TChar] -> [TNum]` | Convert string to list of codepoints
 |   `d`    |           | `base10` | `TNum -> [TNum]` | Base-10 digits
 |          |           | `abas10` | `[TNum] -> TNum` | Interpret in base 10
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
@@ -158,9 +160,11 @@ _The list is currently incomplete._
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
 |   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic point by iterating
-|          |           | `fixpL   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
+|          |           | `fixpL`   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `¢`    | `cnt`     | `cycle`  | `[x] -> [x]` | Repeat list infinitely
+|   `£`    | `gbp`     | `oelem`  | `(Concrete x) => [x] -> x -> TNum` | Like `elem`, but the list is supposed to be sorted
+|          |           | `oelem'` | `(Concrete x) => x -> [x] -> TNum` | `oelem` with flipped arguments
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
 |          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
@@ -197,6 +201,7 @@ _The list is currently incomplete._
 |          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
 |          |           | `smapr`  | `[x -> TNum] -> x -> TNum` | Map list of functions over value and sum the result
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
+|   `ṗ`    | `dp`      | `isprime`| `TNum -> [TNum]` | Return the index of the argument in the list of all primes, or 0 if it is not a prime number
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings

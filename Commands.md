@@ -28,6 +28,10 @@ _The list is currently incomplete._
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
 |          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
+|   `‼`    | `dex`     | `twice`  | `(x -> x) -> (x -> x)` | Apply function twice
+|   `…`    | `ell`     | `rangeN` | `TNum -> TNum -> [TNum]` | Inclusive numeric range
+|          |           | `rangeC` | `TChar -> TChar -> [TChar]` | Inclusive character range
+|   `‰`    | `ppm`     | `mod1`   | `TNum -> TNum -> TNum` | Like `mod`, but result is in range **[1 .. n]** (**[n .. -1]** for negative **n*)
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
@@ -188,6 +192,7 @@ _The list is currently incomplete._
 |   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences
+|          |           | `powstN` | `TNum -> [x] -> [[x]]` | Subsequences of length **n**. Negative **n** gives subsequences of length up to **-n**.
 |   `Ṙ`    | `dR`      | `clone`  | `TNum -> [x] -> [x]` | Replicate each element by given number
 |          |           | `clone'` | `[x] -> TNum -> [x]` | `clone` with flipped arguments
 |          |           | `clones` | `[TNum] -> [x] -> [x]` | Replicate each element by corresponding number

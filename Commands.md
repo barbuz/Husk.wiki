@@ -9,10 +9,10 @@ _The list is currently incomplete._
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
-|          |           | `takew`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Longest prefix where function gives truthy result
+|          |           | `takew`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Longest prefix where function gives truthy result
 |   `↓`    | `dow`     | `drop`   | `TNum -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
 |          |           | `drop2`  | `[x] -> TNum -> [x]` | Flipped version of `drop`
-|          |           | `dropw`  | `(Concrete y) => (x -> y) -> [×] -> [x]` | Drop longest prefix where function gives truthy result
+|          |           | `dropw`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Drop longest prefix where function gives truthy result
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list
 |   `←`    | `lft`     | `head`   | `[x] -> x` | First value of a list
@@ -65,7 +65,7 @@ _The list is currently incomplete._
 |          |           | `cat`    | `[x] -> [x] -> [x]` | Concatenate lists
 |   `,`    |           | `pair`   | `x -> y -> (x, y)` | Construct pair
 |   `-`    |           | `sub`    | `TNum -> TNum -> TNum` | Subtract first argument from second
-|          |           | `diffl`  | `(Concrete x) => [×] -> [x] -> [x]` | List difference
+|          |           | `diffl`  | `(Concrete x) => [x] -> [x] -> [x]` | List difference
 |          |           | `del`    | `(Concrete x) => x -> [x] -> [x]` | Remove first occurrence of element from list
 |   `.`    |           | Decimal point | | Used in floating point literals
 |   `/`    |           | `div`    | `TNum -> TNum -> TNum` | Floating point division

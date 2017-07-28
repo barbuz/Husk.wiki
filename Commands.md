@@ -31,7 +31,7 @@ _The list is currently incomplete._
 |   `‼`    | `dex`     | `twice`  | `(x -> x) -> (x -> x)` | Apply function twice
 |   `…`    | `ell`     | `rangeN` | `TNum -> TNum -> [TNum]` | Inclusive numeric range
 |          |           | `rangeC` | `TChar -> TChar -> [TChar]` | Inclusive character range
-|   `‰`    | `ppm`     | `mod1`   | `TNum -> TNum -> TNum` | Like `mod`, but result is in range **[1 .. n]** (**[n .. -1]** for negative **n*)
+|   `‰`    | `ppm`     | `mod1`   | `TNum -> TNum -> TNum` | Like `mod`, but result is in range **[1 .. n]** (**[n .. -1]** for negative **n**)
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root

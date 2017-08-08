@@ -28,9 +28,12 @@ _The list is currently incomplete._
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
 |          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
+|          |           | `iter2`  | `(x -> (x, y)) -> x -> [y]` | Apply function repeatedly to first result, collect second results into infinite list
 |   `‼`    | `dex`     | `twice`  | `(x -> x) -> (x -> x)` | Apply function twice
 |   `…`    | `ell`     | `rangeN` | `TNum -> TNum -> [TNum]` | Inclusive numeric range
 |          |           | `rangeC` | `TChar -> TChar -> [TChar]` | Inclusive character range
+|          |           | `rangeL` | `[TNum] -> [TNum]` | Fill gaps with numeric ranges
+|          |           | `rangeS` | `[TChar] -> [TChar]` | Fill gaps with character ranges
 |   `‰`    | `ppm`     | `mod1`   | `TNum -> TNum -> TNum` | Like `mod`, but result is in range **[1 .. n]** (**[n .. -1]** for negative **n**)
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
@@ -85,6 +88,7 @@ _The list is currently incomplete._
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter
+|   `E`    |           | `same`   | `Concrete x => [x] -> TNum` | Are all elements equal?
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
@@ -163,6 +167,7 @@ _The list is currently incomplete._
 |          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
 |   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
+|          |           | `single` | `[x] -> TNum` | Has length 1
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function
@@ -204,6 +209,8 @@ _The list is currently incomplete._
 |   `ḋ`    | `dd`      | `base2`  | `TNum -> [TNum]` | Binary digits
 |          |           | `abase2` | `[TNum] -> TNum` | Interpret in base 2
 |   `ė`    | `de`      | `list3`  | `x -> x -> x -> [x]` | Create a list with three elements
+|   `ḟ`    | `df`      | `find`   | `(Concrete y) => (x -> y) -> [x] -> x` | Return first value that gives truthy result
+|          |           | `findN`  | `(Concrete x) => (TNum -> x) -> TNum -> TNum` | Return first number at least **n** that gives truthy result
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers

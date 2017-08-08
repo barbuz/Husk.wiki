@@ -95,6 +95,7 @@ _The list is currently incomplete._
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TNum` | Length of list
 |          |           | `nlen`   | `TNum -> TNum` | Length of string representation
+|   `M`    |           | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
 |   `N`    |           | `nats`   | `[TNum]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list

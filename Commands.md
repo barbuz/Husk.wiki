@@ -189,7 +189,7 @@ _The list is currently incomplete._
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
 |   `Ġ`    | `dG`      | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
-|   `İ`    | `dI`      | Dotted capital I | | Access built-in integer sequences
+|   `İ`    | `dI`      | Dotted capital I | | Access [built-in integer sequences](https://github.com/barbuz/Husk/blob/master/intSeq.hs)
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences
 |          |           | `powstN` | `TNum -> [x] -> [[x]]` | Subsequences of length **n**. Negative **n** gives subsequences of length up to **-n**.

@@ -1,5 +1,4 @@
 This page documents the currently implemented commands of Husk in the order that they appear on the codepage.
-_The list is currently incomplete._
 
 | **Char** | **Alias** | **Name** | **Type** | **Description**
 |   ---    |   ---     |   ---    |   ---    |   ---
@@ -96,6 +95,7 @@ _The list is currently incomplete._
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `J`    |           | `join`   | `[x] -> [[x]] -> [x]` | Join by a list
 |          |           | `join'`  | `x -> [[x]] -> [x]` | Join by an element
+|          |           | `joinE`  | `[x] -> [x] -> [x]` | Join elements by a list
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TNum` | Length of list
 |          |           | `nlen`   | `TNum -> TNum` | Length of string representation
@@ -148,8 +148,7 @@ _The list is currently incomplete._
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
-|   `~`    |           | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
-|          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
+|   `~`    |           | `branch` | `(x -> y -> z) -> (u -> x) -> (v -> y) -> (u -> v -> z)` | Compose both arguments of binary function separately
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
 |   `⌈`    | `lce`     | `ceil`   | `TNum -> TNum` | Ceiling function
 |   `⌉`    | `rce`     | `lcm`    | `TNum -> TNum -> TNum` | Lowest common multiple
@@ -171,6 +170,8 @@ _The list is currently incomplete._
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function
+|   `σ`    | `sjg`     | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
+|          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument

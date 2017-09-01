@@ -220,7 +220,9 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
 |          |           | `smapr`  | `[x -> TNum] -> x -> TNum` | Map list of functions over value and sum the result
 |   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
-|   `ṗ`    | `dp`      | `isprime`| `TNum -> [TNum]` | Return the index of the argument in the list of all primes, or 0 if it is not a prime number
+|   `ṗ`    | `dp`      | `isprime`| `TNum -> TNum` | Return the index of the argument in the list of all primes, or 0 if it is not a prime number
+|   `ṙ`    | `dr`      | `rotate` | `TNum -> [a] -> [a]` | Rotate **n** steps to the left
+|          |           | `rotatf` | `[a] -> TNum -> [a]` | `rotate` with flipped arguments
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings

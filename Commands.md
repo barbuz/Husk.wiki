@@ -107,6 +107,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `R`    |           | `replic` | `TInt -> a -> [a]` | List composed by a given number of copies of a value
 |          |           | `replif` | `a -> TInt -> [a]` | `replic` with flipped arguments
 |   `S`    |           | `hook`   | `(x -> y -> z) -> (x -> y) -> x -> z` | **S**-combinator
+|          |           | `bhook`  | `(x -> y -> z) -> (x -> u -> y) -> x -> u -> z` | **S**-combinator with extra argument: `S f g a b` means `f a (g a b)`
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
@@ -165,6 +166,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `Σ`    | `Sig`     | `sum`    | `[TNum] -> TNum` | Sum of list
 |          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
+|   `Ω`    | `Ohm`     | `until`  | `Concrete y => (x -> y) -> (x -> x) -> x -> x` | Iterate function until test result is truthy
 |   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
 |          |           | `single` | `[x] -> TNum` | Has length 1
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
@@ -204,6 +206,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `clone'` | `[x] -> TNum -> [x]` | `clone` with flipped arguments
 |          |           | `clones` | `[TNum] -> [x] -> [x]` | Replicate each element by corresponding number
 |   `Ṡ`    | `dS`      | `hookf`  | `(x -> y -> z) -> (y -> x) -> y -> z` | Like `S`, but composes on other argument
+|          |           | `bhookf` | `(x -> y -> z) -> (u -> y -> x) -> u -> y -> z` | Like binary `S`, but composes on other argument: `Ṡ f g a b` means `f (g a b) b`
 |   `Ṫ`    | `dT`      | `table`  | `(x -> y -> z) -> [x] -> [y] -> [[z]]` | Outer product, or "multiplication table"
 |   `Ẋ`    | `dX`      | `mapad2` | `(x -> x -> y) -> [x] -> [y]` | Map over pairs of adjacent values
 |          |           | `mapad3` | `(x -> x -> x -> y) -> [x] -> [y]` | Map over triples of adjacent values

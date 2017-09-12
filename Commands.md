@@ -146,6 +146,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `u`    |           | `nub`    | `(Concrete x) => [x] -> [x]` | Remove duplicates
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
+|          |           | `uwshow` | `Concrete x => [x] -> [TChar]` | Join string representations with spaces
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
@@ -169,6 +170,10 @@ This page documents the currently implemented commands of Husk in the order that
 |   `Ω`    | `Ohm`     | `until`  | `Concrete y => (x -> y) -> (x -> x) -> x -> x` | Iterate function until test result is truthy
 |   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
 |          |           | `single` | `[x] -> TNum` | Has length 1
+|   `δ`    | `del`     | `decorM` | `(((a, b) -> c) -> [(a,b)] -> [[(a,d)]]) -> (a -> b -> c) -> [a] -> [b] -> [[d]]` | Apply higher-order function using auxiliary list
+|          |           | `decorL` | `(((a, b) -> c) -> [(a,b)] -> [(a,d)]) -> (a -> b -> c) -> [a] -> [b] -> [d]` | Like `decorM` but result is a flat list
+|          |           | `decorV` | `(((a, b) -> c) -> [(a,b)] -> (a,d)) -> (a -> b -> c) -> [a] -> [b] -> d` | Like `decorM` but result is an element
+|          |           | `decorN` | `(((a, b) -> c) -> [(a,b)] -> d) -> (a -> b -> c) -> [a] -> [b] -> d` | Like `decorM` but result is any value
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function
@@ -194,6 +199,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
+|   `Ḋ`    | `dD`      | `divs`   | `TNum -> [TNum]` | List of divisors
 |   `Ḟ`    | `dF`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
 |   `Ġ`    | `dG`      | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
@@ -240,6 +246,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `isanum` | Is it alphanumeric
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
+|          |           | `ulshow` | `Concrete x => [x] -> [TChar]` | Join string representations by newlines
 |   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps
 |   `»`    | `rr`      | `mapacR`   | `(y -> x -> x) -> (y -> x -> z) -> x -> [y] -> [z]` | Scanr over a list with the first function, but results are produced by applying the second function to intermediate steps
 

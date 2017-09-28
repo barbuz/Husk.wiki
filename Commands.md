@@ -5,6 +5,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2
 |          |           | `islowr` | `TChar -> TNum` | Is it a lowercase letter
+|          |           | `halfL`  | `[x] -> [[x]]` | Split a list into two halves. If the length is odd, the first half will be longer.
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
@@ -87,6 +88,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter
+|          |           | `doubL`  | `[x]->[x]` | Repeats a list twice
 |   `E`    |           | `same`   | `Concrete x => [x] -> TNum` | Are all elements equal?
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
@@ -160,6 +162,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `listN`  | `(x -> [x] -> y) -> [x] -> y` | Pattern match on nonempty list
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
+|   `Θ`    | `The`     | `prep0`  | `[x]->[x]` | Prepends a default value of the appropriate type to a list. Default values are either falsy values (0,[],...) or functions returning those values.
 |   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Check if all elements satisfy predicate, return 1/0
 |   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
 |          |           | `fact`   | `TNum -> TNum` | Factorial

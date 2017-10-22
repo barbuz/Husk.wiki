@@ -164,6 +164,8 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
 |   `Θ`    | `The`     | `prep0`  | `[x]->[x]` | Prepends a default value of the appropriate type to a list. Default values are either falsy values (0,[],...) or functions returning those values.
 |   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Check if all elements satisfy predicate, return 1/0
+|   `Ξ`    | `Xi`      | `merge`  | `Concrete b => (a -> a -> b) -> [[a]] -> [a]` | `Ξ f x` merges the list of lists `x` preserving the order given by `f`. Each list should be ordered, and if there are more than 2 lists, their heads should also be ordered. Works on infinite lists.
+|          |           | `merge2` | `Concrete b => (a -> b) -> [[a]] -> [a]` | Like `merge`, but preserves order obtained by applying `f` to each value.
 |   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
 |          |           | `fact`   | `TNum -> TNum` | Factorial
 |          |           | `cartes` | `[[x]] -> [[x]]` | Cartesian product

@@ -44,6 +44,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
 |          |           | `isdigt` | `TChar -> TNum` | Is it a digit
 |   `∫`    | `int`     | `cumsum` | `[TNum] -> [TNum]` | Cumulative sum
+|          |           | `cumcat` | `[[a]] -> [[a]]` | Cumulative concatenation
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
 |   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TNum` | Not equal
 |   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.

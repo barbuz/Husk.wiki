@@ -39,16 +39,17 @@ This page documents the currently implemented commands of Husk in the order that
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
 |          |           | `isalph` | `TChar -> TNum` | Is it a letter
-|   `≤`    | `leq`     | `le`     | `(Concrete x) -> x -> x -> TNum` | Less than or equal
-|   `≥`    | `geq`     | `ge`     | `(Concrete x) -> x -> x -> TNum` | Greater than or equal
+|   `≤`    | `leq`     | `le`     | `(Concrete x) => x -> x -> TNum` | Less than or equal
+|   `≥`    | `geq`     | `ge`     | `(Concrete x) => x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
 |          |           | `isdigt` | `TChar -> TNum` | Is it a digit
 |   `∫`    | `int`     | `cumsum` | `[TNum] -> [TNum]` | Cumulative sum
 |          |           | `cumcat` | `[[a]] -> [[a]]` | Cumulative concatenation
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
-|   `≠`    | `neq`     | `neq`    | `(Concrete x) -> x -> x -> TNum` | Not equal
-|   `≡`    | `cng`     | `congr`  | `(Concrete x) -> x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
-|   `¬`    | `neg`     | `not`    | `(Concrete x) -> x -> TNum` | Negation of truthiness
+|   `≈`    | `apx`     | `simil`  | `(Concrete x) => x -> x -> TNum` | Similar. For numbers or chars checks if the absolute difference is <=1. For lists checks if they are the same length. For Pairs checks if both elements are similar.
+|   `≠`    | `neq`     | `neq`    | `(Concrete x) => x -> x -> TNum` | Not equal
+|   `≡`    | `cng`     | `congr`  | `(Concrete x) => x -> x -> TNum` | Recursively check if the two arguments have the same shape and the same distribution of truthy/falsy values. Returns 1 or 0.
+|   `¬`    | `neg`     | `not`    | `(Concrete x) => x -> TNum` | Negation of truthiness
 |   `÷`    | `div`     | `idiv`   | `TNum -> TNum -> TNum` | Integer division
 |   `×`    | `eks`     | `mix`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Function applied to all pairs drawn from the lists
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines

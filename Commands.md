@@ -204,6 +204,14 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
+|   `►`    | `est`     | `minby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Minimum of two values with custom ordering predicate
+|          |           | `minon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that minimizes function result
+|          |           | `minlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Minimum element with custom ordering predicate
+|          |           | `minlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that minimizes function result
+|   `◄`    | `wst`     | `maxby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Maximum of two values with custom ordering predicate
+|          |           | `maxon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that maximizes function result
+|          |           | `maxlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Maximum element with custom ordering predicate
+|          |           | `maxlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that maximizes function result
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
 |   `Ḋ`    | `dD`      | `divs`   | `TNum -> [TNum]` | List of divisors

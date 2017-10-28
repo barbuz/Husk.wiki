@@ -66,6 +66,9 @@ Here are some detailed descriptions of higher order functions.
 
 - `groupBy` (`ġ`) takes a predicate `p` and a list `xs`, and splits `xs` into chunks between each pair of adjacent elements `x` and `y` for which `p x y` is falsy.
 - `nubby` (`ü`) takes a predicate `p` and a list `xs`, and iterates through `xs` from left to right, removing some elements. An element `y` is removed if `p x y` holds for some earlier element `x` that was not removed.
+- `sortby` (`Ö`) takes a predicate `p` and a list `xs`, and sorts `xs` using `p x y` as a stand-in for "`x` is greater than `y`". More formally, `xs` is sorted in a stable way, comparing for each `x` the number of elements `y` for which `p x y` is truthy.
+- `minby` (`◄`) takes a predicate `p` and two values `x` and `y`. It returns `y` is `p x y` is truthy, and `x` if falsy. `maxby` (`►`) is similar, but returns `x` in the truthy case and `x` in the falsy case.
+- `minlby` (`◄`) take a predicate `p` and a list `xs`, and returns an element `x` that minimizes the number of elements `y` for which `p x y` is truthy. `maxlby` (`►`) is similar, but maximizes the number.
 
 ## Combinators
 

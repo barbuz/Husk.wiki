@@ -65,4 +65,26 @@ Sometimes it's worthwhile to apply `groupBy` on a function that's not semantical
 Here are some detailed descriptions of higher order functions.
 
 - `groupBy` (`ġ`) takes a predicate `p` and a list `xs`, and splits `xs` into chunks between each pair of adjacent elements `x` and `y` for which `p x y` is falsy.
-- `nubby` (`ü`) takes a predicate `p` and a list `xs`, and iterates through `xs` from left to right, removing some elements. And element `y` is removed if `p x y` holds for some earlier element `x` that was not removed.
+- `nubby` (`ü`) takes a predicate `p` and a list `xs`, and iterates through `xs` from left to right, removing some elements. An element `y` is removed if `p x y` holds for some earlier element `x` that was not removed.
+
+## Combinators
+
+Some higher order functions are called _combinators_, since their main purpose is to combine two or more functions together in a generic way, or in general to provide the "plumbing" of flow control.
+Here is a (possibly incomplete) list of combinators and their semantics.
+The letters `f g h k` stand for functions and `x y z u` their arguments.
+
+- `com` (`o`) is function composition: `(o f g) x` means `f (g x)`. `com2`, `com3` and `com4`, which share the same symbol, are defined mimilarly but with more arguments to `g`: `(o f g) x y` means `f (g x y)`, `(o f g) x y z` means `f (g x y z)` and `(o f g) x y z u` means `f (g x y z u)`. The correct implementation is inferred from context.
+- `ȯ f g h` is equivalent to `o f (o g h)` and composes three functions.
+- `ö f g h k` is equivalent to `o f (o g (o h k))` and composes four functions.
+- `id` (`I`) is the identity function.
+- `const` (`K`) takes two arguments and returns the second one. When applied partially, `K x` is a function that takes one argument, ignores it and returns `x`.
+- `hook` (`S`) is the S-combinator: `S f g x` means `f x (g x)`.
+- `bhook` (`S`) is the S-combinator with an extra argument: `S f g x y` means `f x (g x y)`.
+- `hookf` (`Ṡ`) is a flipped S-combinators: `Ṡ f g x` means `f (g x) x`.
+- `bhookf` (`Ṡ`) is `hookf` with an extra argument: `Ṡ f g x y` means `f (g x y) y`.
+- `flip` (`` ` ``) changes the argument order of a binary function: `` ` f x y`` means `f y x`.
+- `argdup` (`´`) duplicates an argument: `´ f x` means `f x x`.
+- `fork` (`§`) applies two functions to one value and combines the results: `§ f g h x` means `f (g x) (h x)`.
+- `fork2` (`§`) is `fork` with an extra argument: `§ f g h x y` means `f (g x y) (h x y)`.
+- `combin` (`¤`) applies one function to two values and combines the results: `¤ f g x y` means `f (g x) (g y)`.
+- `branch` (`~`) applies two functions to two values and combines the results: `~ f g h x y` means `f (g x) (h y)`.

@@ -43,6 +43,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) => x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
 |          |           | `isdigt` | `TChar -> TNum` | Is it a digit
+|   `∂`    | `ptl`     | `adiags` | `[[x]] -> [[x]]` | Antidiagonals
 |   `∫`    | `int`     | `cumsum` | `[TNum] -> [TNum]` | Cumulative sum
 |          |           | `cumcat` | `[[a]] -> [[a]]` | Cumulative concatenation
 |   `∞`    | `inf`     | `rep`    | `x -> [x]` | Infinite list of copies of the argument
@@ -94,8 +95,10 @@ This page documents the currently implemented commands of Husk in the order that
 |   `E`    |           | `same`   | `Concrete x => [x] -> TNum` | Are all elements equal?
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
+|          |           | `aptp`   | `(x -> y -> z) -> (x, y) -> z` | Apply binary function to tuple
 |   `G`    |           | `scanl`  | `(y -> x -> y) -> y -> [x] -> [y]` | Scan from left
 |          |           | `scanl1` | `(x -> x -> x) -> [x] -> [x]` | Scan from left without initial value
+|          |           | `scltp`  | `(x -> y -> z) -> (x, y) -> (z, y)` | Apply binary function to tuple, updating left element
 |   `I`    |           | `id`     | `x -> x` | Identity function
 |   `J`    |           | `join`   | `[x] -> [[x]] -> [x]` | Join by a list
 |          |           | `join'`  | `x -> [[x]] -> [x]` | Join by an element
@@ -104,6 +107,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `L`    |           | `len`    | `[x] -> TNum` | Length of list
 |          |           | `nlen`   | `TNum -> TNum` | Length of string representation
 |   `M`    |           | `lmap`   | `(x -> y -> z) -> [x] -> y -> [z]` | Map over left argument
+|          |           | `lmaptp` | `(x -> z) -> (x, y) -> (z, y)` | Apply function to left element of tuple
 |   `N`    |           | `nats`   | `[TNum]` | Infinite list of natural numbers
 |   `O`    |           | `sort`   | `(Concrete x) => [x] -> [x]` | Sort list in ascending order
 |   `P`    |           | `perms`  | `[a] -> [[a]]` | List of all permutations of the given list
@@ -139,6 +143,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `s21`    | `[TChar] -> TNum` | Return the first integer found inside the string
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
+|          |           | `maptp`  | `(x -> y) -> (x, x) -> (y, y)` | Map function over tuple
 |   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
 |          |           | `com2`   | `(z -> u) -> (x -> y -> z) -> x -> y -> u` | Binary composition
 |          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
@@ -217,10 +222,13 @@ This page documents the currently implemented commands of Husk in the order that
 |   `Ḋ`    | `dD`      | `divs`   | `TNum -> [TNum]` | List of divisors
 |   `Ḟ`    | `dF`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value
+|          |           | `apftp`  | `(y -> x -> z) -> (x, y) -> z` | Apply flipped function to tuple
 |   `Ġ`    | `dG`      | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
+|          |           | `scrtp`  | `(x -> y -> z) -> (x, y) -> (x, z)` | Apply binary function to tuple, updating right element
 |   `İ`    | `dI`      | Dotted capital I | | Access [built-in integer sequences](https://github.com/barbuz/Husk/blob/master/intSeq.hs)
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
+|          |           | `rmaptp` | `(y -> z) -> (x, y) -> (x, z)` | Apply function to right element
 |   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences
 |          |           | `powstN` | `TNum -> [x] -> [[x]]` | Subsequences of length **n**. Negative **n** gives subsequences of length up to **-n**.
 |   `Ṙ`    | `dR`      | `clone`  | `TNum -> [x] -> [x]` | Replicate each element by given number
@@ -239,6 +247,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `ġ`    | `dg`      | `groupOn`| `(Concrete y) => (x -> y) -> [x] -> [[x]]` | Group on function result
 |          |           | `groupBy`| `(Concrete y) => (x -> x -> y) -> [x] -> [[x]]` | Group by equality predicate
 |   `ḣ`    | `dh`      | `heads`  | `(Concrete x) => x -> [x]` | Prefixes for lists, range for numbers
+|   `ŀ`    | `dl`      | `lrange` | `TNum -> [TNum]` | Lowered range (from **0** to **n-1**)
+|          |           | `ixes`   | `[x] -> [TNum]`  | The range **[1 .. length(x)]**
 |   `ṁ`    | `dm`      | `cmap`   | `(x -> [y]) -> [x] -> [y]` | Map function over list and concat the result
 |          |           | `smap`   | `(x -> TNum) -> [x] -> TNum` | Map function over list and sum the result
 |          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
@@ -247,11 +257,13 @@ This page documents the currently implemented commands of Husk in the order that
 |   `ṗ`    | `dp`      | `isprime`| `TNum -> TNum` | Return the index of the argument in the list of all primes, or 0 if it is not a prime number
 |   `ṙ`    | `dr`      | `rotate` | `TNum -> [a] -> [a]` | Rotate **n** steps to the left
 |          |           | `rotatf` | `[a] -> TNum -> [a]` | `rotate` with flipped arguments
+|   `ṡ`    | `ds`      | `srange` | `TNum -> [TNum]` | Symmetric range (from **-n** to **n**)
+|          |           | `rvixes` | `[x] -> [TNum]` | `ixes` reversed
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings
-|   `Ö`    | `DO`      | `sorton` | `(Concrete x) => (x -> y) -> [x] -> [x]` | Sort by function result
-|          |           | `sortby` | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate
+|   `Ö`    | `DO`      | `sorton` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Sort by function result
+|          |           | `sortby` | `(Concrete y) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate. In `Ö p`, `p x y` is interpreted as "`x` is greater than `y`".
 |   `ë`    | `De`      | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
 |   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result

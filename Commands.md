@@ -61,6 +61,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `"`    |           | Double quote | | String delimiter
 |   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TNum` | Number of list elems where function result is truthy
 |          |           | `count`  | `(Concrete x) => x -> [x] -> TNum` | Number of occurrences of value in list
+|          |           | `count2` | `(Concrete y) => (x -> x -> y) -> [x] -> TNum` | Number of adjacent pairs of elements where function result is truthy
 |   `%`    |           | `mod`    | `TNum -> TNum -> TNum` | Modulus of second argument by first
 |   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | Second argument if falsy, else first
 |          |           | `and'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Are both arguments truthy?
@@ -120,6 +121,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
+|          |           | `any2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Index of first element satisfying the predicate in respect to the next element in the list, 0 if not found
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
@@ -171,6 +173,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
 |   `Θ`    | `The`     | `prep0`  | `[x]->[x]` | Prepends a default value of the appropriate type to a list. Default values are either falsy values (0,[],...) or functions returning those values.
 |   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Check if all elements satisfy predicate, return 1/0
+|          |           | `all2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Check if all adjacent pairs of elements satisfy the predicate, return 1/0
 |   `Ξ`    | `Xi`      | `merge`  | `Concrete b => (a -> a -> b) -> [[a]] -> [a]` | `Ξ f x` merges the list of lists `x` preserving the order given by `f`. Each list should be ordered, and if there are more than 2 lists, their heads should also be ordered. Works on infinite lists.
 |          |           | `merge2` | `Concrete b => (a -> b) -> [[a]] -> [a]` | Like `merge`, but preserves order obtained by applying `f` to each value.
 |   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
@@ -179,6 +182,10 @@ This page documents the currently implemented commands of Husk in the order that
 |   `Σ`    | `Sig`     | `sum`    | `[TNum] -> TNum` | Sum of list
 |          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
+|   `Ψ`    | `Psi`     | `toadjM` | `(((a, a) -> c) -> [(a,a)] -> [[(a, a)]]) -> (a -> a -> c) -> [a] -> [[a]]` | Apply higher-order function on adjacent pairs instead of single elements
+|          |           | `toadjL` | `(((a, a) -> c) -> [(a,a)] -> [(a, a)]) -> (a -> a -> c) -> [a] -> [a]` | Like `toadjL` but result is a flat list
+|          |           | `toadjV` | `(((a, a) -> c) -> [(a,a)] -> (a, a)) -> (a -> a -> c) -> [a] -> a` | Like `toadjL` but result is an element
+|          |           | `toadjN` | `(((a, a) -> c) -> [(a,a)] -> b) -> (a -> a -> c) -> [a] -> b` | Like `toadjL` but result is any value
 |   `Ω`    | `Ohm`     | `until`  | `Concrete y => (x -> y) -> (x -> x) -> x -> x` | Iterate function until test result is truthy
 |   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
 |          |           | `single` | `[x] -> TNum` | Has length 1

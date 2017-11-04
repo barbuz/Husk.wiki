@@ -23,6 +23,7 @@ A compressed "hello world" program looks like this:
 
 [Try it!](https://tio.run/##yygtzv7//9AKj0fTWx41btA53xmr@P8/AA)
 The offline interpreter comes with a tool for finding optimal compressed representations, `compressString.hs`.
+You can also use it [online](https://tio.run/##S0oszvj/PzlFQT@/oEQ/o7Q4m6uoNC8jsTg7NSdHITk/t6Aotbg4uKQoMy9dQd0DKJivoxCeX5SToqj@/z8A).
 String compression is not a major part of Husk, but it's good to know that it exists.
 
 
@@ -69,7 +70,7 @@ There are also some shortcuts for common operations: `←→` for decrement and 
 You can experiment with combining these functions into longer expressions.
 As usual, floating point literals use the period `.`, like in `2.25`.
 
-When using these functions, you may notice one oddity: `-/÷%` take their arguments in the "wrong" orger.
+When using these functions, you may notice one oddity: `-/÷%^` take their arguments in the "wrong" order.
 The expression `-4 2` evaluates to `-2` instead of `2`.
 There is a reason for this, but for now, it's just something you'll have to keep in mind.
 

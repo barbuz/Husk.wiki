@@ -67,6 +67,9 @@ This page documents the currently implemented commands of Husk in the order that
 |   `'`    |           | Single quote | | Character delimiter
 |   `()`   |           | Parentheses | | Group expressions
 |   `*`    |           | `mul`    | `TNum -> TNum -> TNum` | Multiply numbers
+|          |           | `replen` | `[x] -> TNum -> [x]` | Repeat list to multiply its length by **n**
+|          |           | `repln'` | `TNum -> [x] -> [x]` | `replen` with flipped arguments
+|          |           | `isect`  | `Concrete x => [x] -> [x] -> [x]` | List intersection, counting multiplicities
 |   `+`    |           | `add`    | `TNum -> TNum -> TNum` | Add numbers
 |          |           | `cat`    | `[x] -> [x] -> [x]` | Concatenate lists
 |   `,`    |           | `pair`   | `x -> y -> (x, y)` | Construct pair
@@ -103,6 +106,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `J`    |           | `join`   | `[x] -> [[x]] -> [x]` | Join by a list
 |          |           | `join'`  | `x -> [[x]] -> [x]` | Join by an element
 |          |           | `joinE`  | `[x] -> [x] -> [x]` | Join elements by a list
+|          |           | `joinV`  | `x -> [x] -> [x]` | Insert value between all elements
 |   `K`    |           | `const`  | `x -> y -> x` | Constant function
 |   `L`    |           | `len`    | `[x] -> TNum` | Length of list
 |          |           | `nlen`   | `TNum -> TNum` | Length of string representation
@@ -118,6 +122,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `bhook`  | `(x -> y -> z) -> (x -> u -> y) -> x -> u -> z` | **S**-combinator with extra argument: `S f g a b` means `f a (g a b)`
 |   `T`    |           | `trsp`   | `[[a]] -> [[a]]` | Transpose a 2-d list, elements missing from shorter rows are skipped
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
+|          |           | `unzip`  | `[(a, b)] -> ([a], [b])` | Unzip a list of pairs
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
@@ -141,6 +146,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `i`    |           | `d2i`    | `TDouble -> TNum` | Convert from Double to Int by rounding (round half to even)
 |          |           | `c2i`    | `TChar -> TNum` | Chars in "0123456789" return their digit value, other Chars return 0
 |          |           | `s21`    | `[TChar] -> TNum` | Return the first integer found inside the string
+|   `k`    |           | `keyon`  | `Concrete y => (x -> y) -> [x] -> [[x]]` | Group list elements into classes by function value
+|          |           | `keyby`  | `Concrete y => (x -> x -> y) -> [x] -> [[x]]` | Group list elements into classes by equality predicate
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |          |           | `maptp`  | `(x -> y) -> (x, x) -> (y, y)` | Map function over tuple
@@ -156,6 +163,9 @@ This page documents the currently implemented commands of Husk in the order that
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |          |           | `uwshow` | `Concrete x => [x] -> [TChar]` | Join string representations with spaces
+|   `x`    |           | `split`  | `Concrete x => x -> [x] -> [[x]]` | Split on given element
+|          |           | `split'` | `Concrete x => [x] -> x -> [[x]]` | Flipped version of `split`
+|          |           | `splitL` | `Concrete x => [x] -> [x] -> [[x]]` | Split on occurrences of sublist
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
@@ -189,6 +199,9 @@ This page documents the currently implemented commands of Husk in the order that
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function
+|   `π`    | `pi`      | `cpow`   | `TNum -> [x] -> [[x]]` | Cartesian power
+|          |           | `cpow'`  | `[x] -> TNum -> [[x]]` | Flipped version of `cpow`
+|          |           | `cpowN`  | `TNum -> TNum -> [[TNum]]` | Cartesian power of range **[1..n]**
 |   `σ`    | `sjg`     | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
 |          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
@@ -262,6 +275,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings
+|   `Ë`    | `DE`      | `sameon` | `Concrete y => (x -> y) -> [x] -> TNum` | Are function results all equal
+|          |           | `sameby` | `Concrete y => (x -> x -> y) -> [x] -> TNum` | Are all values equal by a predicate? Checks `p x y` for all pairs `x, y` that occur in this order.
 |   `Ö`    | `DO`      | `sorton` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete y) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate. In `Ö p`, `p x y` is interpreted as "`x` is greater than `y`".
 |   `ë`    | `De`      | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements

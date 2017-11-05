@@ -61,6 +61,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `"`    |           | Double quote | | String delimiter
 |   `#`    |           | `countf` | `(Concrete y) => (x -> y) -> [x] -> TNum` | Number of list elems where function result is truthy
 |          |           | `count`  | `(Concrete x) => x -> [x] -> TNum` | Number of occurrences of value in list
+|          |           | `count'` | `(Concrete x) => [x] -> x -> TNum` | Flipped version of `count`
 |          |           | `count2` | `(Concrete y) => (x -> x -> y) -> [x] -> TNum` | Number of adjacent pairs of elements where function result is truthy
 |   `%`    |           | `mod`    | `TNum -> TNum -> TNum` | Modulus of second argument by first
 |   `&`    |           | `and`    | `(Concrete x) => x -> x -> x` | Second argument if falsy, else first
@@ -89,6 +90,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `?`    |           | `if`     | `(Concrete x) => y -> y -> x -> y` | Ternary if conditioned on third argument
 |          |           | `if2`    | `(Concrete x) => (x -> y) -> y -> x -> y` | If truthy, apply function, else give default value
 |          |           | `fif`    | `(Concrete x) => (z -> y) -> (z -> y) -> (z -> x) -> z -> y` | Ternary if for functions
+|   `A`    |           | `mean`   | `[TNum] -> TNum` | Average of a list
 |   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
 |          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
 |   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Cut into sublists of given length. Negative **n** counts lengths from the end.
@@ -148,8 +150,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `i`    |           | `d2i`    | `TDouble -> TNum` | Convert from Double to Int by rounding (round half to even)
 |          |           | `c2i`    | `TChar -> TNum` | Chars in "0123456789" return their digit value, other Chars return 0
 |          |           | `s21`    | `[TChar] -> TNum` | Return the first integer found inside the string
-|   `k`    |           | `keyon`  | `Concrete y => (x -> y) -> [x] -> [[x]]` | Group list elements into classes by function value
-|          |           | `keyby`  | `Concrete y => (x -> x -> y) -> [x] -> [[x]]` | Group list elements into classes by equality predicate
+|   `k`    |           | `keyon`  | `Concrete y => (x -> y) -> [x] -> [[x]]` | Group list elements into classes by function value. Classes are ordered by the function values.
+|          |           | `keyby`  | `Concrete y => (x -> x -> y) -> [x] -> [[x]]` | Group list elements into classes by equality predicate. Classes are ordered by occurrence.
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |          |           | `maptp`  | `(x -> y) -> (x, x) -> (y, y)` | Map function over tuple

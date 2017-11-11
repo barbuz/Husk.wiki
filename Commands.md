@@ -25,6 +25,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
 |   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
+|          |           | `subset` | `Concrete x => [x] -> [x] -> TNum` | Is the second argument a subset of the first (counting multiplicities but not order)
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
 |          |           | `iterL`  | `(x -> [x]) -> [x] -> [x]` | Apply function repeatedly, concatenate results into infinite list
@@ -71,7 +72,9 @@ This page documents the currently implemented commands of Husk in the order that
 |   `*`    |           | `mul`    | `TNum -> TNum -> TNum` | Multiply numbers
 |          |           | `replen` | `[x] -> TNum -> [x]` | Repeat list to multiply its length by **n**
 |          |           | `repln'` | `TNum -> [x] -> [x]` | `replen` with flipped arguments
-|          |           | `isect`  | `Concrete x => [x] -> [x] -> [x]` | List intersection, counting multiplicities
+|          |           | `cart2`  | `[x] -> [x] -> [[x]]` | Cartesian product with 2-element lists
+|          |           | `ccons`  | `[x] -> [[x]] -> [[x]]` | Cartesian product with `cons`
+|          |           | `csnoc`  | `[[x]] -> [x] -> [[x]]` | Cartesian product with `snoc`
 |   `+`    |           | `add`    | `TNum -> TNum -> TNum` | Add numbers
 |          |           | `cat`    | `[x] -> [x] -> [x]` | Concatenate lists
 |   `,`    |           | `pair`   | `x -> y -> (x, y)` | Construct pair
@@ -155,6 +158,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `m`    |           | `map`    | `(x -> y) -> [x] -> [y]` | Map function over list
 |          |           | `mapr`   | `[x -> y] -> x -> [y]` | Map list of functions over value
 |          |           | `maptp`  | `(x -> y) -> (x, x) -> (y, y)` | Map function over tuple
+|   `n`    |           | `bwand`  | `TNum -> TNum -> TNum` | Bitwise AND
+|          |           | `isect`  | `Concrete x => [x] -> [x] -> [x]` | List intersection, counting multiplicities
 |   `o`    |           | `com`    | `(y -> z) -> (x -> y) -> x -> z` | Function composition
 |          |           | `com2`   | `(z -> u) -> (x -> y -> z) -> x -> y -> u` | Binary composition
 |          |           | `com3`   | `(u -> v) -> (x -> y -> z -> u) -> x -> y -> z -> v` | Ternary composition
@@ -164,9 +169,14 @@ This page documents the currently implemented commands of Husk in the order that
 |   `s`    |           | `show`   | `(Concrete x) => x -> [TChar]` | Convert value to string
 |   `t`    |           | `tail`   | `[x] -> [x]` | Remove first element
 |   `u`    |           | `nub`    | `(Concrete x) => [x] -> [x]` | Remove duplicates
+|   `v`    |           | `bwor`   | `TNum -> TNum -> TNum` | Bitwise OR
+|          |           | `union`  | `Concrete x => [x] -> [x] -> [x]` | List union: concatenate, removing duplicates from first argument
+|          |           | `ucons`  | `Concrete x => x -> [x] -> [x]` | Prepend unless already present
+|          |           | `usnoc`  | `Concrete x => [x] -> x -> [x]` | Append unless already present
 |   `w`    |           | `words`  | `[TChar] -> [[TChar]]` | Split on spaces
 |          |           | `unwords`| `[[TChar]] -> [TChar]` | Join with spaces
 |          |           | `uwshow` | `Concrete x => [x] -> [TChar]` | Join string representations with spaces
+|          |           | `uwpshw` | `(Concrete x, Concrete y) => (x, y) -> [TChar]` | Join string representations with space
 |   `x`    |           | `split`  | `Concrete x => x -> [x] -> [[x]]` | Split on given element
 |          |           | `split'` | `Concrete x => [x] -> x -> [[x]]` | Flipped version of `split`
 |          |           | `splitL` | `Concrete x => [x] -> [x] -> [[x]]` | Split on occurrences of sublist
@@ -298,6 +308,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
 |          |           | `ulshow` | `Concrete x => [x] -> [TChar]` | Join string representations by newlines
+|          |           | `ulpshw` | `(Concrete x, Concrete y) => (x, y) -> [TChar]` | Join string representations with newline
 |   `«`    | `ll`      | `mapacL`   | `(x -> y -> x) -> (x -> y -> z) -> x -> [y] -> [z]` | Scanl over a list with the first function, but results are produced by applying the second function to intermediate steps
 |   `»`    | `rr`      | `mapacR`   | `(y -> x -> x) -> (y -> x -> z) -> x -> [y] -> [z]` | Scanr over a list with the first function, but results are produced by applying the second function to intermediate steps
 

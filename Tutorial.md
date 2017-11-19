@@ -234,3 +234,72 @@ The built-ins `ȯ` and `ö` work like `o`, but they compose three and four funct
 If you want to compose more than four functions (or just prefer more readable programs), you can use parentheses `()` for grouping expressions.
 The above program is equivalent to `m(+3*4)`.
 Like with the double quotes, a trailing parenthesis `)` can be omitted at the end of a line.
+
+
+
+## Maps, zips, filters and folds
+
+Husk has several higher order functions that loop over lists in one way or another.
+We already saw `m`, which maps a given function over the elements of a list.
+A variant of that is `ṁ`, which sums or concatenates the list after mapping a function over it, depending on whether it is a list of numbers or lists.
+For example, `ṁa` gives the sum of the absolute values of a list ([Try it!](https://tio.run/##yygtzv7//@HOxsT///9HG@qY6@iaxAIA)).
+
+If you have two lists and want to apply a binary function on them element-by-element, use `zip`, which is assigned to `z`.
+For example, `z+` takes two lists and adds their corresponding elements together.
+[Try it!](https://tio.run/##yygtzv7/v0r7////0YY6RjrGsf@jLXQMdIxiAQ)
+If one of the lists is shorter than the other, the extraneous elements are simply discarded.
+There is also a version of `zip`, assigned to `ż`, that keeps the extraneous elements intact, but you can only use it if the two lists and the result all have the same type.
+
+Sometimes you'll also want to add a single number to all elements of a list.
+You can of course use `m` for that, but sometimes it's shorter to use `M` or `Ṁ`.
+The first of these, `M`, takes a binary function, a list and a value, and applies the function to each list element and the value.
+[Try it!](https://tio.run/##yygtzv7/31f7////0YY6RjrGsf9NAQ)
+The function `Ṁ` works similarly, but takes the value before the list.
+
+What if you want to apply a binary function to all possible pairs of elements drawn from two lists?
+For that, Husk provides `table` (`Ṫ`) and `mix` (`×`), both of which take a binary function and two lists.
+`table` constructs a "multiplication table" by the function ([Try it!](https://tio.run/##yygtzv7//@HOVVr///@PNtQx0jGO/R9trGOqYx4LAA)), whereas `mix` just enumerates the results in a single flat list ([Try it!](https://tio.run/##yygtzv7///B0rf///0cb6hjpGMf@jzbWMdUxjwUA)).
+
+The function `filter` (`f`) walks through the list and deletes its elements according to a condition.
+It takes a function and a list, and deletes those elements for which the function returns a falsy value.
+At this point, I should mention that some Husk values have a property called _truthiness_: they can be either _truthy_ or _falsy_.
+The most common cases are numbers, characters and lists.
+The only falsy number is `0`; all other numbers are truthy.
+As a convention, most Husk functions that are designed to test a condition use nonnegative integers as return values.
+A character is falsy if it's a whitespace character.
+This includes spaces, tabs and such.
+A list is falsy precisely when it is empty.
+
+Here are some examples of condition functions:
+
+- `=≠` test for equality and inequality.
+- `<>≤≥` are ordering conditions. Note that their arguments are flipped: `<2 3` returns `0`.
+- `€` returns the 1-based index of a value in a list, as we saw before. It can also be used to test whether a value occurs in a list.
+- `¦` takes two numbers and tests whether the first divides the second.
+- `E` tests whether all elements of a list are equal.
+- `ε` tests whether a number has absolute value at most 1, or whether a list contains exactly one element.
+- `I`, the identity function, can be used as a truthiness test.
+- `¬` tests whether a value is falsy.
+
+For example, the program `f¦3` takes a list of numbers and keeps those that are multiples of 3.
+[Try it!](https://tio.run/##yygtzv7/P@3QMuP///9HG@oY6RjrGBromOkY6OgaxwIA)
+
+The function `#` works like `f`, but counts the number of truthy results instead of collecting them into a list.
+If `#` is given a value and a list, it counts the number of occurrences of that value.
+
+Finally, Husk has several versions of the fold/reduce function, which intuitively combines the elements of a list into a single value.
+`foldl` (`F`) and `foldr` (`Ḟ`) reduce a list from the left and right, respectively.
+Their arguments are a binary function, an initial value and a list.
+For example, `F-0` applied to `[1,2,4]` gives `3` (which is `4-(2-(1-0))`), while `Ḟ-0` applied to it gives `-7` (which is `((0-4)-2)-1`); note that Husk's `-` takes its arguments in the reversed order.
+The variants `foldl1` and `foldr1`, which are bound to the same characters, work without the initial values.
+Cumulative reduce, or "scan" in Haskell terminology, is achieved with the functions `G` and `Ġ`, which correspond to `F` and `Ḟ` but collect all intermediate results into a list.
+They can also be used with or without initial values.
+
+There are a few built-in folds and scans for common special cases:
+
+- `sum` (`Σ`) adds together a list of numbers.
+- `concat` (`Σ`) concatenates a list of lists.
+- `prod` (`Π`) gives the product of a list of numbers.
+- `cartes` (`Π`) is the Cartesian product of a list of lists.
+- `cumsum` (`∫`) is cumulative sum of a list of numbers.
+- `cumcat` (`∫`) is cumulative concatenation of a list of numbers.

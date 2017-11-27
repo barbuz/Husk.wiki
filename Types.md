@@ -7,9 +7,9 @@ The following Husk types are called _atomic_:
 * Numbers; type `TNum`.
 * Characters; type `TChar`.
 
-A number can be either an arbitrary-precision integer of a floating point number.
+A number can be either an arbitrary-precision rational number, a floating point number, positive or negative infinity, or the special value `Any` (which is the result of 0/0 and other indeterminate forms, and is deemed equal to any finite number).
 These classes of numbers are distinguished at runtime, but not at the type level.
-As a convention, integers are also used as truth values in built-in functions.
+As a convention, integers are used as truth values in built-in functions.
 
 ## Compound types
 

@@ -97,6 +97,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `B`    |           | `base`   | `TNum -> TNum -> [TNum]` | Digits in given base
 |          |           | `abase`  | `TNum -> [TNum] -> TNum` | Interpret as digits in given base
 |   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Cut into sublists of given length. Negative **n** counts lengths from the end.
+|          |           | `cut2`   | `[a] -> TNum -> [[a]]` | Flipped version of `cut`
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter
@@ -184,6 +185,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
 |   `~`    |           | `branch` | `(x -> y -> z) -> (u -> x) -> (v -> y) -> (u -> v -> z)` | Compose both arguments of binary function separately
+|   `·`    | `blt`     | `comf`   | `(x -> y -> z) -> (u -> y) -> (x -> u -> z)` | Compose second argument of function
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
 |   `⌈`    | `lce`     | `ceil`   | `TNum -> TNum` | Ceiling function
 |   `⌉`    | `rce`     | `lcm`    | `TNum -> TNum -> TNum` | Lowest common multiple
@@ -251,6 +253,9 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `maxlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that maximizes function result
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
+|   `Ċ`    | `dC`      | `gaps`   | `TNum -> [a] -> [a]` | Take every **abs(n)**th element, starting from the first if **n** is positive, from the **-n-1**st if negative
+|          |           | `gaps2`  | `[a] -> TNum -> [a]` | Flipped version of `gaps`
+|          |           | `gapsL`  | `[TNum] -> [a] -> [a]` | Like `gaps`, but specifying the length of each jump
 |   `Ḋ`    | `dD`      | `divs`   | `TNum -> [TNum]` | List of divisors
 |   `Ḟ`    | `dF`      | `foldr`  | `(x -> y -> y) -> y -> [x] -> y` | Right fold
 |          |           | `foldr1` | `(x -> x -> x) -> [x] -> x` | Right fold without initial value

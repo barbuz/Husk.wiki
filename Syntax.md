@@ -63,6 +63,7 @@ Semantically, strings are lists of characters.
 
 Input values given on the command line follow Haskell's formatting conventions.
 Negative numbers are denoted with the minus sign `-`, and digit sequences without dots are always interpreted as integers.
+Fractions use `/`, and the three special values are shown as `Inf`, `-Inf` and `Any`.
 Characters are in the format `'c'` instead of `'c`, and the characters `\'` and newlines must be escaped.
 Strings are not closed implicitly, and the shorthands `¦¨¶` are not available.
 Lists have the format `[1,2,3]`, and pairs `(1,'c')`.

@@ -302,4 +302,4 @@ There are a few built-in folds and scans for common special cases:
 - `prod` (`Π`) gives the product of a list of numbers.
 - `cartes` (`Π`) is the Cartesian product of a list of lists.
 - `cumsum` (`∫`) is cumulative sum of a list of numbers.
-- `cumcat` (`∫`) is cumulative concatenation of a list of numbers.
+- `cumcat` (`∫`) is cumulative concatenation of a list of lists.

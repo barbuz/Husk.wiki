@@ -15,6 +15,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `dropw`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Drop longest prefix where function gives truthy result
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list
+|          |           | `revnum` | `TNum -> TNum` | Reverse the digits of a number
 |   `←`    | `lft`     | `head`   | `[x] -> x` | First value of a list
 |          |           | `fst`    | `(x, y) -> x` | Left value of a pair
 |          |           | `predN`  | `TNum -> TNum` | Decrement number
@@ -131,6 +132,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `trspw`  | `a -> [[a]] -> [[a]]` | Transpose using the given element to pad shorter rows
 |          |           | `unzip`  | `[(a, b)] -> ([a], [b])` | Unzip a list of pairs
 |   `U`    |           | `nubw`   | `Concrete a => [a] -> [a]` | Longest prefix of a list with all unique elements
+|          |           | `nubwN`  | `Concrete a => TNum -> [a] -> [a]` | Longest prefix with unique subslists of length **abs(n)**. For negative **n**, remove all elements of first repeated sublist.
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
 |          |           | `any2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Index of first element satisfying the predicate in respect to the next element in the list, 0 if not found
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
@@ -204,6 +206,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `fact`   | `TNum -> TNum` | Factorial
 |          |           | `cartes` | `[[x]] -> [[x]]` | Cartesian product
 |   `Σ`    | `Sig`     | `sum`    | `[TNum] -> TNum` | Sum of list
+|          |           | `chrsum` | `[Chr] -> TNum` | Sum of code points
 |          |           | `trianI` | `TNum -> TNum` | Triangular number
 |          |           | `concat` | `[[x]] -> [x]` | Concatenate lists
 |   `Ψ`    | `Psi`     | `toadjM` | `(((a, a) -> c) -> [(a,a)] -> [[(a, a)]]) -> (a -> a -> c) -> [a] -> [[a]]` | Apply higher-order function on adjacent pairs instead of single elements
@@ -243,14 +246,14 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
 |   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
 |          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
-|   `►`    | `est`     | `minby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Minimum of two values with custom ordering predicate
-|          |           | `minon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that minimizes function result
-|          |           | `minlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Minimum element with custom ordering predicate
-|          |           | `minlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that minimizes function result
-|   `◄`    | `wst`     | `maxby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Maximum of two values with custom ordering predicate
+|   `►`    | `est`     | `maxby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Maximum of two values with custom ordering predicate
 |          |           | `maxon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that maximizes function result
 |          |           | `maxlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Maximum element with custom ordering predicate
 |          |           | `maxlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that maximizes function result
+|   `◄`    | `wst`     | `minby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Minimum of two values with custom ordering predicate
+|          |           | `minon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that minimizes function result
+|          |           | `minlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Minimum element with custom ordering predicate
+|          |           | `minlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that minimizes function result
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
 |   `Ċ`    | `dC`      | `gaps`   | `TNum -> [a] -> [a]` | Take every **abs(n)**th element, starting from the first if **n** is positive, from the **-n-1**st if negative

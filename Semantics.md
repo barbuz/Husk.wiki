@@ -69,6 +69,8 @@ Here are some detailed descriptions of higher order functions.
 - `sortby` (`Ö`) takes a predicate `p` and a list `xs`, and sorts `xs` using `p x y` as a stand-in for "`x` is greater than `y`". More formally, `xs` is sorted in a stable way, comparing for each `x` the number of elements `y` for which `p x y` is truthy.
 - `minby` (`◄`) takes a predicate `p` and two values `x` and `y`. It returns `y` is `p x y` is truthy, and `x` if falsy. `maxby` (`►`) is similar, but returns `x` in the truthy case and `x` in the falsy case.
 - `minlby` (`◄`) take a predicate `p` and a list `xs`, and returns an element `x` that minimizes the number of elements `y` for which `p x y` is truthy. `maxlby` (`►`) is similar, but maximizes the number.
+- `sameby` (`Ë`) takes a predicate `p` and a list `xs`. It returns `1` if `p x y` holds for all pairs `x, y` occurring in `xs` in this order (not necessarily adjacent), and `0` otherwise.
+- `keyby` (`k`) takes a predicate `p` and a list `xs`, and separates it into (possibly non-contiguous) subsequences for which `Ë p` holds. The algorithm is greedy: the first subsequence in the result contains the head `x` of `xs`, then the first element `y` after `x` for which `p x y` holds, then the first element `z` after `y` for which `p x z` and `p y z` hold, and so on. The skipped elements are used in the next subsequences.
 
 ## Combinators
 
@@ -79,6 +81,7 @@ The letters `f g h k` stand for functions and `x y z u` their arguments.
 - `com` (`o`) is function composition: `(o f g) x` means `f (g x)`. `com2`, `com3` and `com4`, which share the same symbol, are defined mimilarly but with more arguments to `g`: `(o f g) x y` means `f (g x y)`, `(o f g) x y z` means `f (g x y z)` and `(o f g) x y z u` means `f (g x y z u)`. The correct implementation is inferred from context.
 - `ȯ f g h` is equivalent to `o f (o g h)` and composes three functions.
 - `ö f g h k` is equivalent to `o f (o g (o h k))` and composes four functions.
+- `comf` (`·`) is function composition for the second argument: `· f g x y` means `f x (g y)`.
 - `id` (`I`) is the identity function.
 - `const` (`K`) takes two arguments and returns the second one. When applied partially, `K x` is a function that takes one argument, ignores it and returns `x`.
 - `hook` (`S`) is the S-combinator: `S f g x` means `f x (g x)`.

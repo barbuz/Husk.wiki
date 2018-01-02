@@ -93,7 +93,7 @@ This program adds together two numbers.
     +⁰¹
 
 [Try it!](https://tio.run/##yygtzv7/X/tR44ZDO////2/83wgA)
-Somewhat counter-intuitively, `⁰` refers to the _last_ command-line argument that a supercript is used for, `¹` to the second-to-last, and so on, up to the _number of inputs that you use the supercripts with_.
+Somewhat counter-intuitively, `⁰` refers to the _last_ command-line argument that a superscript is used for, `¹` to the second-to-last, and so on, up to the _number of inputs that you use the supercripts with_.
 If you skip a superscript, for example by using `¹` but not `⁰`, the corresponding argument is _ignored_.
 
 

@@ -145,8 +145,6 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `touppr` | `TChar -> TChar` | Convert to uppercase
 |   `c`    |           | `chr`    | `TNum -> TChar` | Convert integer to character
 |          |           | `ord`    | `TChar -> TNum` | Convert character to integer
-|          |           | `chrL`   | `[TNum] -> [TChar]` | Convert list of codepoints to string
-|          |           | `ordL`   | `[TChar] -> [TNum]` | Convert string to list of codepoints
 |   `d`    |           | `base10` | `TNum -> [TNum]` | Base-10 digits
 |          |           | `abas10` | `[TNum] -> TNum` | Interpret in base 10
 |   `e`    |           | `list2`  | `x -> x -> [x]` | Create a list with two elements
@@ -259,7 +257,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `minlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that minimizes function result
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
-|   `Ċ`    | `dC`      | `gaps`   | `TNum -> [a] -> [a]` | Take every **abs(n)**th element, starting from the first if **n** is positive, from the **-n-1**st if negative
+|   `Ċ`    | `dC`      | `gaps`   | `TNum -> [a] -> [a]` | Take every **abs(n)**'th element, starting from the first if **n** is positive, from the **-n-1**st if negative
 |          |           | `gaps2`  | `[a] -> TNum -> [a]` | Flipped version of `gaps`
 |          |           | `gapsL`  | `[TNum] -> [a] -> [a]` | Like `gaps`, but specifying the length of each jump
 |   `Ḋ`    | `dD`      | `divs`   | `TNum -> [TNum]` | List of divisors

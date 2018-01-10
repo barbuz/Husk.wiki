@@ -4,7 +4,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
 |   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2
-|          |           | `islowr` | `TChar -> TNum` | Is it a lowercase letter
+|          |           | `islowr` | `TChar -> TNum` | Is it a lowercase letter (returns codepoint or 0)
 |          |           | `halfL`  | `[x] -> [[x]]` | Split a list into two halves. If the length is odd, the first half will be longer.
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
@@ -25,7 +25,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `succN`  | `TNum -> TNum` | Increment number
 |          |           | `succC`  | `TChar -> TChar` | Increment character
 |   `\n`   |           | Newline  | | Separates lines in program
-|   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | Does first argument divide the second
+|   `¦`    | `bar`     | `divds`  | `TNum -> TNum -> TNum` | 1 if **b == 0**, **b / a** if **a** divides **b**, 0 otherwise
 |          |           | `subset` | `Concrete x => [x] -> [x] -> TNum` | Is the second argument a subset of the first (counting multiplicities but not order)
 |   `¡`    | `exc`     | `iter`   | `(x -> x) -> x -> [x]` | Apply function repeatedly, collect values in infinite list
 |          |           | `iterP`  | `([x] -> x) -> [x] -> [x]` | Apply function repeatedly, obtaining a new value from the list of previous ones
@@ -36,15 +36,15 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `rangeC` | `TChar -> TChar -> [TChar]` | Inclusive character range
 |          |           | `rangeL` | `[TNum] -> [TNum]` | Fill gaps with numeric ranges
 |          |           | `rangeS` | `[TChar] -> [TChar]` | Fill gaps with character ranges
-|   `‰`    | `ppm`     | `mod1`   | `TNum -> TNum -> TNum` | Like `mod`, but result is in range **[1 .. n]** (**[n .. -1]** for negative **n**)
+|   `‰`    | `ppm`     | `divmod` | `TNum -> TNum -> [TNum]` | Two-element list **[b ÷ a, b % a]**
 |   `†`    | `dag`     | `vec`    | `(Vect a b x y) => (a -> b) -> x -> y` | Vectorize a function ("deep map")
 |   `‡`    | `ddg`     | `vec2`   | `(Vect2 a b c x y z) => (a -> b -> c) -> x -> y -> z` | Bi-vectorize a function ("deep zip")
 |   `√`    | `srd`     | `sqrt`   | `TNum -> TNum` | Square root
-|          |           | `isalph` | `TChar -> TNum` | Is it a letter
+|          |           | `isalph` | `TChar -> TNum` | Is it a letter (returns codepoint or 0)
 |   `≤`    | `leq`     | `le`     | `(Concrete x) => x -> x -> TNum` | Less than or equal
 |   `≥`    | `geq`     | `ge`     | `(Concrete x) => x -> x -> TNum` | Greater than or equal
 |   `±`    | `pm`      | `sign`   | `TNum -> TNum` | Sign of a number
-|          |           | `isdigt` | `TChar -> TNum` | Is it a digit
+|          |           | `isdigt` | `TChar -> TNum` | Is it a digit (returns codepoint or 0)
 |   `∂`    | `ptl`     | `adiags` | `[[x]] -> [[x]]` | Antidiagonals
 |   `∫`    | `int`     | `cumsum` | `[TNum] -> [TNum]` | Cumulative sum
 |          |           | `cumcat` | `[[a]] -> [[a]]` | Cumulative concatenation
@@ -101,9 +101,9 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `cut2`   | `[a] -> TNum -> [[a]]` | Flipped version of `cut`
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
-|          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter
+|          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter (returns codepoint or 0)
 |          |           | `doubL`  | `[x]->[x]` | Repeats a list twice
-|   `E`    |           | `same`   | `Concrete x => [x] -> TNum` | Are all elements equal?
+|   `E`    |           | `same`   | `Concrete x => [x] -> TNum` | Length plus 1 if all elements are equal, else 0
 |   `F`    |           | `foldl`  | `(y -> x -> y) -> y -> [x] -> y` | Left fold
 |          |           | `foldl1` | `(x -> x -> x) -> [x] -> x` | Left fold without initial value
 |          |           | `aptp`   | `(x -> y -> z) -> (x, y) -> z` | Apply binary function to tuple
@@ -136,6 +136,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
 |          |           | `any2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Index of first element satisfying the predicate in respect to the next element in the list, 0 if not found
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
+|   `Y`    |           | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
 |   `_`    |           | `neg`    | `TNum -> TNum` | Negate a number
 |          |           | `tolowr` | `TChar -> TChar` | Covert to lowercase
@@ -183,11 +184,15 @@ This page documents the currently implemented commands of Husk in the order that
 |   `x`    |           | `split`  | `Concrete x => x -> [x] -> [[x]]` | Split on given element
 |          |           | `split'` | `Concrete x => [x] -> x -> [[x]]` | Flipped version of `split`
 |          |           | `splitL` | `Concrete x => [x] -> [x] -> [[x]]` | Split on occurrences of sublist
+|   `y`    |           | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
 |   `z`    |           | `zip`    | `(x -> y -> z) -> [x] -> [y] -> [z]` | Zip lists with function
 |   `\|`    |           | `or`    | `(Concrete x) => x -> x -> x` | Second argument if truthy, else first
 |          |           | `or'`   | `(Concrete x, Concrete y) => x -> y -> TNum` | Is any of the arguments truthy?
 |   `~`    |           | `branch` | `(x -> y -> z) -> (u -> x) -> (v -> y) -> (u -> v -> z)` | Compose both arguments of binary function separately
 |   `·`    | `blt`     | `comf`   | `(x -> y -> z) -> (u -> y) -> (x -> u -> z)` | Compose second argument of function
+|          |           | `comf2`  | `(x -> y -> z) -> (u -> v -> y) -> (x -> u -> v -> z)` | Compose second argument of function with binary function
+|          |           | `comf3`  | `(x -> y -> z) -> (u -> v -> w -> y) -> (x -> u -> v -> w -> z)` | Compose second argument of function with ternary function
+|          |           | `comf4`  | `(x -> y -> z) -> (u -> v -> w -> t -> y) -> (x -> u -> v -> w -> t -> z)` | Compose second argument of function with quaternary function
 | `₀`-`₉`  | `nul`-`nin`| Subscript digits | | Line labels
 |   `⌈`    | `lce`     | `ceil`   | `TNum -> TNum` | Ceiling function
 |   `⌉`    | `rce`     | `lcm`    | `TNum -> TNum -> TNum` | Lowest common multiple
@@ -198,9 +203,9 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `listF`  | `y -> (([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on list
 |          |           | `listNF` | `(([x] -> y) -> (x -> [x] -> y)) -> [x] -> y` | Recursive pattern match on nonempty list
 |   `Θ`    | `The`     | `prep0`  | `[x]->[x]` | Prepends a default value of the appropriate type to a list. Default values are either falsy values (0,[],...) or functions returning those values.
-|   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Check if all elements satisfy predicate, return 1/0
-|          |           | `all2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Check if all adjacent pairs of elements satisfy the predicate, return 1/0
-|   `Ξ`    | `Xi`      | `merge`  | `Concrete b => (a -> a -> b) -> [[a]] -> [a]` | `Ξ f x` merges the list of lists `x` preserving the order given by `f`. Each list should be ordered, and if there are more than 2 lists, their heads should also be ordered. Works on infinite lists.
+|   `Λ`    | `Lam`     | `all`    | `Concrete b => (a->b) -> [a] -> TNum` | Length + 1 if all elements satisfy predicate, else 0
+|          |           | `all2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Length + 1 if all adjacent pairs of elements satisfy the predicate, else 0
+|   `Ξ`    | `Xi`      | `merge`  | `Concrete a => [[a]] -> [a]` | Merge a list of lists. Each list should be ordered, and if there are more than 2 lists, their heads should also be ordered. Works on infinite lists.
 |          |           | `merge2` | `Concrete b => (a -> b) -> [[a]] -> [a]` | Like `merge`, but preserves order obtained by applying `f` to each value.
 |   `Π`    | `Pi`      | `prod`   | `[TNum] -> TNum` | Product of list
 |          |           | `fact`   | `TNum -> TNum` | Factorial
@@ -214,20 +219,24 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `toadjV` | `(((a, a) -> c) -> [(a,a)] -> (a, a)) -> (a -> a -> c) -> [a] -> a` | Like `toadjL` but result is an element
 |          |           | `toadjN` | `(((a, a) -> c) -> [(a,a)] -> b) -> (a -> a -> c) -> [a] -> b` | Like `toadjL` but result is any value
 |   `Ω`    | `Ohm`     | `until`  | `Concrete y => (x -> y) -> (x -> x) -> x -> x` | Iterate function until test result is truthy
-|   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
-|          |           | `single` | `[x] -> TNum` | Has length 1
 |   `δ`    | `del`     | `decorM` | `(((a, b) -> c) -> [(a,b)] -> [[(a,d)]]) -> (a -> b -> c) -> [a] -> [b] -> [[d]]` | Apply higher-order function using auxiliary list
 |          |           | `decorL` | `(((a, b) -> c) -> [(a,b)] -> [(a,d)]) -> (a -> b -> c) -> [a] -> [b] -> [d]` | Like `decorM` but result is a flat list
 |          |           | `decorV` | `(((a, b) -> c) -> [(a,b)] -> (a,d)) -> (a -> b -> c) -> [a] -> [b] -> d` | Like `decorM` but result is an element
 |          |           | `decorN` | `(((a, b) -> c) -> [(a,b)] -> d) -> (a -> b -> c) -> [a] -> [b] -> d` | Like `decorM` but result is any value
+|   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
+|          |           | `single` | `[x] -> TNum` | Has length 1
+|   `η`    | `eta`     | `onixsM` | `(((a, TNum) -> a) -> [(a,TNum)] -> [[(a,b)]]) -> [a] -> [[b]]` | Transform indices of list using elements as keys
+|          |           | `onixsL` | `(((a, TNum) -> a) -> [(a,TNum)] -> [(a,b)]) -> [a] -> [b]` | Like `onixsM` but result is a flat list
+|          |           | `onixsV` | `(((a, TNum) -> a) -> [(a,TNum)] -> (a,b)) -> [a] -> b` | Like `onixsM` but result is an element
+|          |           | `onixsN` | `(((a, TNum) -> a) -> [(a,TNum)] -> b) -> [a] -> b` | Like `onixsM` but result is any value
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function
 |   `π`    | `pi`      | `cpow`   | `TNum -> [x] -> [[x]]` | Cartesian power
 |          |           | `cpow'`  | `[x] -> TNum -> [[x]]` | Flipped version of `cpow`
 |          |           | `cpowN`  | `TNum -> TNum -> [[TNum]]` | Cartesian power of range **[1..n]**
-|   `σ`    | `sjg`     | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute value in list
-|          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute sublist in list
+|   `σ`    | `sjg`     | `subs`   | `(Concrete x) => [x] -> [x] -> [x]` | Substitute list elements according to mapping. Each element is mapped to the one after its first occurrence, or itself.
+|          |           | `subs2`  | `(Concrete x) => [[x]] -> [x] -> [x]` | Like `subs` but with multiple lists. The first matching one is used for each element.
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
@@ -242,17 +251,11 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
 |   `´`    | `acu`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
-|   `▲`    | `top`     | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
-|          |           | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
-|   `▼`    | `bot`     | `min`    | `(Concrete x) => x -> x -> x` | Minimum of two values
-|          |           | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
-|   `►`    | `est`     | `maxby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Maximum of two values with custom ordering predicate
-|          |           | `maxon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that maximizes function result
-|          |           | `maxlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Maximum element with custom ordering predicate
+|   `▲`    | `top`     | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list
+|   `▼`    | `bot`     | `minl`   | `(Concrete x) => [x] -> x` | Minimum of list
+|   `►`    | `est`     | `maxlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Maximum element with custom ordering predicate
 |          |           | `maxlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that maximizes function result
-|   `◄`    | `wst`     | `minby`  | `Concrete y => (x -> x -> y) -> x -> x -> x` | Minimum of two values with custom ordering predicate
-|          |           | `minon`  | `Concrete y => (x -> y) -> x -> x -> x` | Value that minimizes function result
-|          |           | `minlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Minimum element with custom ordering predicate
+|   `◄`    | `wst`     | `minlby` | `Concrete y => (x -> x -> y) -> [x] -> x` | Minimum element with custom ordering predicate
 |          |           | `minlon` | `Concrete y => (x -> y) -> [x] -> x` | Element that minimizes function result
 |   `§`    | `sec`     | `fork`   | `(x -> y -> z) -> (u -> x) -> (u -> y) -> u -> z` | Compose each argument of binary function
 |          |           | `fork2`  | `(x -> y -> z) -> (u -> v -> x) -> (u -> v -> y) -> u -> v -> z` | Compose each argument of binary function with binary function
@@ -293,7 +296,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `smap`   | `(x -> TNum) -> [x] -> TNum` | Map function over list and sum the result
 |          |           | `cmapr`  | `[x -> [y]] -> x -> [y]` | Map list of functions over value and concat the result
 |          |           | `smapr`  | `[x -> TNum] -> x -> TNum` | Map list of functions over value and sum the result
-|   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `(ABC)`
+|   `ȯ`    | `do`      |          | Too many to list | Composition of three functions; `ȯABC` is roughly equivalent to `oAoBC`
 |   `ṗ`    | `dp`      | `isprime`| `TNum -> TNum` | Return the index of the argument in the list of all primes, or 0 if it is not a prime number
 |   `ṙ`    | `dr`      | `rotate` | `TNum -> [a] -> [a]` | Rotate **n** steps to the left
 |          |           | `rotatf` | `[a] -> TNum -> [a]` | `rotate` with flipped arguments
@@ -302,17 +305,17 @@ This page documents the currently implemented commands of Husk in the order that
 |   `ṫ`    | `dt`      | `tails`  | `(Concrete x) => x -> [x]` | Suffixes for lists, reversed range for numbers
 |   `ż`    | `dz`      | `zip'`   | `(a -> a -> a) -> [a] -> [a] -> [a]` | Like zip, but keeps trailing elements from the longer list unchanged.
 |   `¨`    | `die`     | Dieresis |  | Delimiter for compressed strings
-|   `Ë`    | `DE`      | `sameon` | `Concrete y => (x -> y) -> [x] -> TNum` | Are function results all equal
-|          |           | `sameby` | `Concrete y => (x -> x -> y) -> [x] -> TNum` | Are all values equal by a predicate? Checks `p x y` for all pairs `x, y` that occur in this order.
+|   `Ë`    | `DE`      | `sameon` | `Concrete y => (x -> y) -> [x] -> TNum` | Are function results all equal? Returns length + 1 or 0.
+|          |           | `sameby` | `Concrete y => (x -> x -> y) -> [x] -> TNum` | Are all values equal by a predicate? Checks `p x y` for all pairs `x, y` that occur in this order. Returns length + 1 or 0.
 |   `Ö`    | `DO`      | `sorton` | `(Concrete y) => (x -> y) -> [x] -> [x]` | Sort by function result
 |          |           | `sortby` | `(Concrete y) => (x -> x -> y) -> [x] -> [x]` | Sort using ordering predicate. In `Ö p`, `p x y` is interpreted as "`x` is greater than `y`".
 |   `ë`    | `De`      | `list4`  | `x -> x -> x -> x -> [x]` | Create a list with four elements
-|   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `(ABCD)`
+|   `ö`    | `Do`      |          | Too many to list | Composition of four functions; `öABCD` is roughly equivalent to `oAoBoCD`
 |   `ü`    | `Du`      | `nubon`  | `(Concrete x) => (x -> y) -> [x] -> [x]` | Remove duplicates by function result
 |          |           | `nubby`  | `(Concrete x) => (x -> x -> y) -> [x] -> [x]` | Remove duplicates using equality predicate
 |   `ø`    | `so`      | `empty`  | `[x]` | Empty list
 |   `□`    | `squ`     | `square` | `TNum -> TNum` | Raise to second power
-|          |           | `isanum` | Is it alphanumeric
+|          |           | `isanum` | `TChar -> TNum` | Is it alphanumeric (returns codepoint or 0)
 |   `¶`    | `pgf`     | `lines`  | `[TChar] -> [[TChar]]` | Split on newlines
 |          |           | `unlines`| `[[TChar]] -> [TChar]` | Join by newlines
 |          |           | `ulshow` | `Concrete x => [x] -> [TChar]` | Join string representations by newlines

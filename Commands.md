@@ -223,10 +223,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `decorN` | `(((a, b) -> c) -> [(a,b)] -> d) -> (a -> b -> c) -> [a] -> [b] -> d` | Like `decorM` but result is any value
 |   `ε`    | `eps`     | `small`  | `TNum -> TNum` | Has absolute value at most 1
 |          |           | `single` | `[x] -> TNum` | Has length 1
-|   `η`    | `eta`     | `onixsM` | `(((a, TNum) -> a) -> [(a,TNum)] -> [[(a,b)]]) -> [a] -> [[b]]` | Transform indices of list using elements as keys
-|          |           | `onixsL` | `(((a, TNum) -> a) -> [(a,TNum)] -> [(a,b)]) -> [a] -> [b]` | Like `onixsM` but result is a flat list
-|          |           | `onixsV` | `(((a, TNum) -> a) -> [(a,TNum)] -> (a,b)) -> [a] -> b` | Like `onixsM` but result is an element
-|          |           | `onixsN` | `(((a, TNum) -> a) -> [(a,TNum)] -> b) -> [a] -> b` | Like `onixsM` but result is any value
+|   `η`    | `eta`     | `onixes` | `((TNum -> a) -> [TNum] -> b) -> [a] -> b` | Act on list of indices using indexing function. If `α` is a function, `ηα` is roughly equivalent to `α§!ŀ`.
 |   `λ`    | `lam`     | Small lambda | | One-argument anonymous function
 |   `μ`    | `mu`      | Small mu | | Two-argument anonymous function
 |   `ξ`    | `xi`      | Small xi | | Three-argument anonymous function

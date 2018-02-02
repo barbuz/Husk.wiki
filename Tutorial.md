@@ -54,7 +54,7 @@ The basic arithmetical functions are
 - `+` for addition,
 - `-` for subtraction,
 - `*` for multiplication,
-- `/` for division,
+- `/` for exact division,
 - `÷` for integer division,
 - `%` for remainder,
 - `^` for power,
@@ -68,7 +68,7 @@ The basic arithmetical functions are
 
 There are also some shortcuts for common operations: `←→` for decrement and increment, `½D` for halve and double, and `√□` for square root and square.
 You can experiment with combining these functions into longer expressions.
-Most arithmetic operations return rational numbers if possible, and floats if not.
+Most arithmetic operations, including `/` and `\`, return rational numbers if possible, and floats if not.
 As usual, floating point literals use the period `.`, like in `2.25`.
 
 When using these functions, you may notice one oddity: `-/÷%^` take their arguments in the "wrong" order.
@@ -150,7 +150,7 @@ For example, this program takes four arguments `p q r s` and computes `(r+q)*s -
     -¹*+⁰
     
 [Try it!](https://tio.run/##yygtzv7/X/fQTi3tR40b/v//b/hf1@y/0X8TAA)
-It works by substituting `p` and `q` to the superscripts `¹` and `⁰` (remember the counter-intuitive order or superscripts), and then adding `r` and `s` as implicit arguments.
+It works by substituting `p` and `q` to the superscripts `¹` and `⁰` (remember the counter-intuitive order or superscripts), and after that adding `r` and `s` as implicit arguments.
 
 
 

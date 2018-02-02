@@ -19,7 +19,7 @@ In Husk, a value whose type belongs to the `Concrete` typeclass (numbers and cha
 Some functions, like `if` and `filter`, can inspect the truthiness of a value.
 The truthiness of a concrete value is determined as follows:
 
-- A number is falsy if it is equal to `0`, (this includes the floating point value `0.0`), and truthy otherwise.
+- A number is falsy if it is equal to `0` (which includes the floating point value `0.0` and the special value `Any`), and truthy otherwise.
 - Whitespace characters are falsy, others are truthy. This is determined by the Haskell function `Data.Char.isSpace`.
 - An empty list is falsy, other lists are truthy.
 - A pair is falsy if either component is falsy.
@@ -31,18 +31,22 @@ By convention, such functions return nonnegative integers.
 Some only return `0` for falsy and `1` for truthy, but others pack additional information about the condition into the return value.
 Here are the semantics of some predicates.
 
-- `eq`, `congr`, `simil` and `divids` (`=≡≈¦`) always return `0` or `1`.
+- `eq`, `congr`, `simil`, `small` and variants (`=≡≈ε`) always return `0` or `1`.
+- `divids` (`¦`) returns `b/a` if `a` divides `b`, and `0` otherwise.
 - `neq` (`≠`) returns `0` for equal values, and a "measure of inequality" for distinct values. This is ceiling of absolute difference for numbers, absolute difference of codepoints for characters, and index of first differing element for lists. On a pair, `neq` recurses to the first coordinates and then the second ones, returning the first nonzero result, if any.
 - `ge`, `le`, `gt` and `lt` (`≥≤><`) behave similarly to `neq`, except they return `0` for one ordering, and `ge` and `le` have their values incremented by one in the truthy cases.
-- `all`, `same`, `small` and variants (`ΛEε`) always return `0` or `1`.
+- `all`, `same` and `sameon` (`ΛEË`) return `0` or `1 + length(xs)`.
 - `any`, `elem`, `oelem` and variants (`V€£`) return the index of the first element that satisfies the predicate, or `0` is one doesn't exist.
+- Character predicates, like `isuppr`, return either `0` or the codepoint of the argument.
 
 ## Numeric functions
 
-Numeric values can be of three kinds: arbitrary precision integers, double precision floats, or infinities.
-Numeric functions generally conserve the types of their arguments, casting integers to floats if necessary.
-However, `div` (`/`) always returns a float or infinity, and `idiv` (`÷`) always returns an integer or infinity.
-The rounding functions `floor` and `ceil` (`⌊⌈`) also return an integer of infinity.
+Numeric values can be of three kinds: arbitrary precision rational numbers (which includes integers), double precision floats, or special values.
+The last kind consists of positive and negative infinities and the special value `Any`, which corresponds to `NaN` in more conventional languages, and is the result of 0/0.
+`Any` is considered to be equal to all other numbers.
+Numeric functions generally conserve the types of their arguments, casting rational numbers to floats if necessary.
+For example, `div` (`/`) returns a rational number or special value if its arguments are rational, and `idiv` (`÷`) always returns an integer or a special value.
+The rounding functions `floor` and `ceil` (`⌊⌈`) also return an integer or a special value.
 Most numeric functions support infinite arguments, although their behavior may not make sense from a mathematical point of view.
 
 ## Default values
@@ -67,10 +71,10 @@ Here are some detailed descriptions of higher order functions.
 - `groupBy` (`ġ`) takes a predicate `p` and a list `xs`, and splits `xs` into chunks between each pair of adjacent elements `x` and `y` for which `p x y` is falsy.
 - `nubby` (`ü`) takes a predicate `p` and a list `xs`, and iterates through `xs` from left to right, removing some elements. An element `y` is removed if `p x y` holds for some earlier element `x` that was not removed.
 - `sortby` (`Ö`) takes a predicate `p` and a list `xs`, and sorts `xs` using `p x y` as a stand-in for "`x` is greater than `y`". More formally, `xs` is sorted in a stable way, comparing for each `x` the number of elements `y` for which `p x y` is truthy.
-- `minby` (`◄`) takes a predicate `p` and two values `x` and `y`. It returns `y` is `p x y` is truthy, and `x` if falsy. `maxby` (`►`) is similar, but returns `x` in the truthy case and `x` in the falsy case.
 - `minlby` (`◄`) take a predicate `p` and a list `xs`, and returns an element `x` that minimizes the number of elements `y` for which `p x y` is truthy. `maxlby` (`►`) is similar, but maximizes the number.
-- `sameby` (`Ë`) takes a predicate `p` and a list `xs`. It returns `1` if `p x y` holds for all pairs `x, y` occurring in `xs` in this order (not necessarily adjacent), and `0` otherwise.
+- `sameby` (`Ë`) takes a predicate `p` and a list `xs`. It returns `1 + length(xs)` if `p x y` holds for all pairs `x, y` occurring in `xs` in this order (not necessarily adjacent), and `0` otherwise.
 - `keyby` (`k`) takes a predicate `p` and a list `xs`, and separates it into (possibly non-contiguous) subsequences for which `Ë p` holds. The algorithm is greedy: the first subsequence in the result contains the head `x` of `xs`, then the first element `y` after `x` for which `p x y` holds, then the first element `z` after `y` for which `p x z` and `p y z` hold, and so on. The skipped elements are used in the next subsequences.
+- `onixes` (`η`) takes a higher-order function `f` and a list `xs`, and applies `f` to the function that indexes into `xs`, and the list of indices of `xs`. Some common use cases include `ηġ`, which groups the indices of a list by its values, and `ηf`, which computes the indices of truthy elements.
 
 ## Combinators
 
@@ -81,7 +85,7 @@ The letters `f g h k` stand for functions and `x y z u` their arguments.
 - `com` (`o`) is function composition: `(o f g) x` means `f (g x)`. `com2`, `com3` and `com4`, which share the same symbol, are defined mimilarly but with more arguments to `g`: `(o f g) x y` means `f (g x y)`, `(o f g) x y z` means `f (g x y z)` and `(o f g) x y z u` means `f (g x y z u)`. The correct implementation is inferred from context.
 - `ȯ f g h` is equivalent to `o f (o g h)` and composes three functions.
 - `ö f g h k` is equivalent to `o f (o g (o h k))` and composes four functions.
-- `comf` (`·`) is function composition for the second argument: `· f g x y` means `f x (g y)`.
+- `comf` (`·`) is function composition for the second argument: `· f g x y` means `f x (g y)`. The variants `comf2`, `comf3` and `comf4` assume that `g` has higher arity: for example, `· f g x y z u` means `f x (g y z u)`.
 - `id` (`I`) is the identity function.
 - `const` (`K`) takes two arguments and returns the second one. When applied partially, `K x` is a function that takes one argument, ignores it and returns `x`.
 - `hook` (`S`) is the S-combinator: `S f g x` means `f x (g x)`.

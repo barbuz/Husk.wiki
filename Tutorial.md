@@ -81,20 +81,41 @@ There is a reason for this, but for now, it's just something you'll have to keep
 
 Now, instead of having a program that always outputs `4`, we'd like to make one that adds 2 to a given number.
 In Husk, inputs are taken as command line arguments to the interpreter.
-You can refer to the inputs explicitly via the superscript digits `⁰¹²³⁴⁵⁶⁷⁸⁹`.
+The most basic way of accessing the inputs explicitly is via the even superscript digits `⁰²⁴⁶⁸`.
 The easiest way to turn an expression into a program is to replace one or more literals with `⁰` and add one command-line argument, whose value is passed to the `⁰`s.
 
     +2⁰
 
 [Try it!](https://tio.run/##yygtzv7/X9voUeOG////GwMA)
-If you want to have more than one input, just use the next superscript.
+If you want to have more than one input, use the next even superscript.
 This program adds together two numbers.
 
-    +⁰¹
+    +⁰²
 
 [Try it!](https://tio.run/##yygtzv7/X/tR44ZDO////2/83wgA)
-Somewhat counter-intuitively, `⁰` refers to the _last_ command-line argument that a superscript is used for, `¹` to the second-to-last, and so on, up to the _number of inputs that you use the supercripts with_.
-If you skip a superscript, for example by using `¹` but not `⁰`, the corresponding argument is _ignored_.
+Somewhat counter-intuitively, `⁰` refers to the _last_ command-line argument that a superscript is used for, `²` to the second-to-last, and so on, up to the _number of inputs that you use the superscripts with_.
+If you skip an even superscript, for example by using `²` but not `⁰`, the corresponding argument is _ignored_.
+
+The odd-numbered superscripts `¹³⁵⁷⁹` also refer to command-line arguments, but the semantics are slightly different.
+If you use `¹` instead of `⁰`, then an extra copy of the argument is implicitly appended to the program when it is parsed.
+For example, the programs `+⁰⁰` and `+¹` are equivalent, as the second one is transformed into `+¹¹`.
+In general, superscripts **2k** and **2k+1** can be used to refer to the same command-line argument, and the latter causes a copy of it to be inserted at the end of the line; we refer to them as a _block_ of two variables.
+If both variables of a block are used in the program, they refer to _different_ command-line arguments, with the same reverse indexing as above.
+If neither of them are used, but variables of some higher block are, then the single corresponding argument is ignored.
+
+As a moderately complex example, consider the program
+
+    +⁷*¹/⁰-
+
+The highest two-variable block used in this program is `6,7`, so we consider the four blocks `0,1`, `2,3`, `4,5`, `6,7`.
+Both variables `⁰` and `¹` of the first block are present, so they refer to different variables; call them `x0` and `x1`.
+The next two blocks are not used at all, so to each of them corresponds one ignored variable; call them `x23` and `x45`.
+From the final block, we only use the second variable `⁷`, which refers to a single variable `x7`.
+Finally, copies of the odd-numbered variables are inserted to the end of the line, which happens in inverse numerical order:
+
+    +⁷*¹/⁰-⁷¹
+
+Since the arguments are also taken in reverse numerical order, this program computes the function `x7, x45, x23, x1, x0 -> (((x1 - x7) / x0) * x1) + x7`.
 
 
 
@@ -144,13 +165,13 @@ The result of that is passed as the first argument of `*`, and the second argume
 This is consistent with the interpretation that `p q r` are tacked to the end of the program and the resulting expression is evaluated.
 
 It is also possible to combine explicit and implicit inputs.
-If you use the explicit superscript for some input, then it is _not_ added as an implicit argument for the program.
+If you use an explicit even-numbered superscript to refer to an input value, then it is _not_ added as an implicit argument for the program.
 For example, this program takes four arguments `p q r s` and computes `(r+q)*s - p`.
 
-    -¹*+⁰
+    -²*+⁰
     
 [Try it!](https://tio.run/##yygtzv7/X/fQTi3tR40b/v//b/hf1@y/0X8TAA)
-It works by substituting `p` and `q` to the superscripts `¹` and `⁰` (remember the counter-intuitive order or superscripts), and after that adding `r` and `s` as implicit arguments.
+It works by substituting `p` and `q` to the superscripts `²` and `⁰` (remember the reverse order or superscripts), and after that adding `r` and `s` as implicit arguments.
 
 
 
@@ -192,7 +213,7 @@ You can't insert a character into a list of numbers, or a list of numbers into a
 Even an empty list always has a specific type; the type of a list that contains elements of some type `a` is denoted `[a]`.
 This is how functions like `:` know how to behave when given two lists as inputs.
 If the left argument is a list that could contain the right argument, it's tacked to the end; if the right argument is a list that could contain the left argument, it's tacked to the beginning.
-The functions `↑↓!€` can take their arguments in either order: since one is a list and the other is a number, the correct behavior is always clear.
+The functions `↑↓!€` can take their arguments in either order: since one is a list and the other is a number or list element, the correct behavior is always clear.
 
 
 

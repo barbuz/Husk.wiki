@@ -91,17 +91,25 @@ The conversion is usually performed by the Haskell function `show`, but there ar
 ## Lambdas
 
 The characters `λμξφψχ` are used for _lambda abstraction_.
-If `E` is an expression, then `λE)` is an anonymous function that takes one argument and returns `E`.
-The argument can be accessed with the superscript `⁰`, and the closing parenthesis is optional at end of line.
-With nested lambdas, we use _de Bruijn indexing_ with superscripts `⁰` through `⁹`: `⁰` is the argument of the closest lambda, `¹` the argument of the next one, and so on.
-Similarly to the line labels, a space followed by a string of superscript digits is parsed as a multi-digit lambda argument.
-The characters `μξ` are shortcuts for nested lambdas: `μE)` is the same as `λλE))`, and `ξE)` is the same as `λλλE)))`.
+A single lambda abstraction creates two variables and makes them visible within its scope.
+If `E` is an expression, then `λE)` is an anonymous function of one or two arguments.
+The arguments can be accessed with the superscripts `⁰¹`, and the closing parenthesis is optional at end of line.
+The exact semantics depend on which superscripts are used in `E`.
+
+- If both `⁰` and `¹` are present, then `λE)` takes `¹` and `⁰` as arguments in this order and returns `E¹`. This means an extra `¹` is implicitly inserted after `E`.
+- If only `⁰` is present, then `λE)` takes `⁰` as an argument and returns `E`.
+- If only `¹` is present, then `λE)` takes `¹` as an argument and returns `E¹`.
+- If neither are present, then `λE)` takes one argument, ignores it and returns `E`.
+
+With nested lambdas, we use a variant of _de Bruijn indexing_ with superscripts `⁰` through `⁹`: `⁰¹` are the arguments of the closest lambda, `²³` the arguments of the next one, and so on.
+In general, odd-numbered superscripts are implicitly inserted after the expressions if present, while even-numbered superscripts are not.
+Similarly to the line labels, a space followed by a string of superscript digits is parsed as a multi-digit lambda argument, which follows the same rules.
+The characters `μξ` are nested lambdas: `μE)` is the same as `λλE))`, and `ξE)` is the same as `λλλE)))`, except that odd-numbered superscripts are inserted after the inner expression `E`, and not between the lambda expressions.
 The characters `φψχ` correspond to `λμξ`, but they define _fixpoint lambdas_: the first argument refers to the anonymous function itself.
-They can be used to implement recursion.
+They can be used to implement inline recursion.
 
 If you use a superscript digit that is larger than the number of enclosing lambdas, it will refer to an argument of the whole line.
-It effectively causes the appropriate number of lambdas to be implicitly inserted at the beginning of the line.
-Thus the line `λ³"Hello"` is equivalent to `λλλ³"Hello"`, and the `³` refers to the first argument of the line.
+It causes the appropriate number of lambdas to be implicitly inserted at the beginning of the line, and odd-numbered superscripts are again implicitly appended to the line expression, inside the implicit lambdas.
 
 ## Built-ins
 

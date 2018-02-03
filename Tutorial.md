@@ -100,7 +100,7 @@ The odd-numbered superscripts `¹³⁵⁷⁹` also refer to command-line argumen
 If you use `¹` instead of `⁰`, then an extra copy of the argument is implicitly appended to the program when it is parsed.
 For example, the programs `+⁰⁰` and `+¹` are equivalent, as the second one is transformed into `+¹¹`.
 In general, superscripts **2k** and **2k+1** can be used to refer to the same command-line argument, and the latter causes a copy of it to be inserted at the end of the line; we refer to them as a _block_ of two variables.
-If both variables of a block are used in the program, the semantics of the even-numbered variable changes: `⁰F` becomes shorthand for `\`F¹`, where `\`F` is `F` with flipped arguments.
+If both variables of a block are used in the program, the semantics of the even-numbered variable changes: `⁰F` becomes shorthand for `` `F¹ ``, where `` `F `` is `F` with flipped arguments.
 If neither of them are used, but variables of some higher block are, then the corresponding argument is ignored.
 
 As a moderately complex example, consider the program
@@ -109,7 +109,7 @@ As a moderately complex example, consider the program
 
 The highest two-variable block used in this program is `6,7`, so we consider the four blocks `0,1`, `2,3`, `4,5`, `6,7`.
 This means that the program takes four inputs; call them `x01`, `x23`, `x45` and `x67`.
-Both variables `⁰` and `¹` of the first block are present, so `⁰-` becomes `\`-¹`.
+Both variables `⁰` and `¹` of the first block are present, so `⁰-` becomes `` `-¹ ``.
 Next, copies of the odd-numbered variables are inserted to the end of the line, which happens in reverse numerical order:
 
     +⁷*¹/`-¹⁷¹

@@ -100,22 +100,21 @@ The odd-numbered superscripts `¹³⁵⁷⁹` also refer to command-line argumen
 If you use `¹` instead of `⁰`, then an extra copy of the argument is implicitly appended to the program when it is parsed.
 For example, the programs `+⁰⁰` and `+¹` are equivalent, as the second one is transformed into `+¹¹`.
 In general, superscripts **2k** and **2k+1** can be used to refer to the same command-line argument, and the latter causes a copy of it to be inserted at the end of the line; we refer to them as a _block_ of two variables.
-If both variables of a block are used in the program, they refer to _different_ command-line arguments, with the same reverse indexing as above.
-If neither of them are used, but variables of some higher block are, then the single corresponding argument is ignored.
+If both variables of a block are used in the program, the semantics of the even-numbered variable changes: `⁰F` becomes shorthand for `\`F¹`, where `\`F` is `F` with flipped arguments.
+If neither of them are used, but variables of some higher block are, then the corresponding argument is ignored.
 
 As a moderately complex example, consider the program
 
     +⁷*¹/⁰-
 
 The highest two-variable block used in this program is `6,7`, so we consider the four blocks `0,1`, `2,3`, `4,5`, `6,7`.
-Both variables `⁰` and `¹` of the first block are present, so they refer to different variables; call them `x0` and `x1`.
-The next two blocks are not used at all, so to each of them corresponds one ignored variable; call them `x23` and `x45`.
-From the final block, we only use the second variable `⁷`, which refers to a single variable `x7`.
-Finally, copies of the odd-numbered variables are inserted to the end of the line, which happens in inverse numerical order:
+This means that the program takes four inputs; call them `x01`, `x23`, `x45` and `x67`.
+Both variables `⁰` and `¹` of the first block are present, so `⁰-` becomes `\`-¹`.
+Next, copies of the odd-numbered variables are inserted to the end of the line, which happens in reverse numerical order:
 
-    +⁷*¹/⁰-⁷¹
+    +⁷*¹/`-¹⁷¹
 
-Since the arguments are also taken in reverse numerical order, this program computes the function `x7, x45, x23, x1, x0 -> (((x1 - x7) / x0) * x1) + x7`.
+Since the arguments are also taken in reverse numerical order, this program computes the 4-argument function `x67, x45, x23, x01 -> ((x01 / (x01 - x67)) * x01) + x67`.
 
 
 
@@ -165,7 +164,7 @@ The result of that is passed as the first argument of `*`, and the second argume
 This is consistent with the interpretation that `p q r` are tacked to the end of the program and the resulting expression is evaluated.
 
 It is also possible to combine explicit and implicit inputs.
-If you use an explicit even-numbered superscript to refer to an input value, then it is _not_ added as an implicit argument for the program.
+Remember that if you use an explicit even-numbered superscript to refer to an input value, then it is _not_ added as an implicit argument for the program.
 For example, this program takes four arguments `p q r s` and computes `(r+q)*s - p`.
 
     -²*+⁰

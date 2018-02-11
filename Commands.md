@@ -83,7 +83,7 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `diffl`  | `(Concrete x) => [x] -> [x] -> [x]` | List difference
 |          |           | `del`    | `(Concrete x) => x -> [x] -> [x]` | Remove first occurrence of element from list
 |   `.`    |           | Decimal point | | Used in floating point literals
-|   `/`    |           | `div`    | `TNum -> TNum -> TNum` | Floating point division
+|   `/`    |           | `div`    | `TNum -> TNum -> TNum` | Exact division, uses rational numbers when possible
 |  `0`-`9` |           | Digits   | | Used in numeric literals
 |   `:`    |           | `cons`   | `x -> [x] -> [x]` | Prepend a value to a list
 |          |           | `snoc`   | `[x] -> x -> [x]` | Append a value to a list

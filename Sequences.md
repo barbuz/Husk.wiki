@@ -1,12 +1,13 @@
 This page documents the built-in numeric sequences of Husk.
 They are accessed by `İ` followed by another character from the following list, e.g. `İf` for the Fibonacci numbers.
 
-| **Char** | **Description** | **Sequence** |
-|   `½`    | Powers of 1/2 | `[1/2,1/4,1/8,1/16,1/32,1/64,1/128,1/256,...` |
-|   `↕`    | Palindromes in base 2 | `[1,3,5,7,9,15,17,21,27,31,33,45,...` |
-|   `↔`    | Palindromes in base 10 | `[1,2,3,4,5,6,7,8,9,11,22,33,...` |
-|   `±`    | Positive and negative integers | `[1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,...` |
-|   `¬`    | Alternating bits | `[1,0,1,0,1,0,1,0,1,0,...` |
+| **Char** | **Description** | **Sequence**
+|   ---    |    ---   |   ---
+|   `½`    | Powers of 1/2 | `[1/2,1/4,1/8,1/16,1/32,1/64,1/128,1/256,...`
+|   `↕`    | Palindromes in base 2 | `[1,3,5,7,9,15,17,21,27,31,33,45,...`
+|   `↔`    | Palindromes in base 10 | `[1,2,3,4,5,6,7,8,9,11,22,33,...`
+|   `±`    | Positive and negative integers | `[1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,...`
+|   `¬`    | Alternating bits | `[1,0,1,0,1,0,1,0,1,0,...`
 |   `\`    | Reciprocals of positive integers | `[1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,1/9,1/10,...`
 |   `-`    | Negative integers | `[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,...`
 |   `0`    | Even positive integers | `[2,4,6,8,10,12,14,16,18,20,...`

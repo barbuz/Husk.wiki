@@ -264,7 +264,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `Ġ`    | `dG`      | `scanr`  | `(x -> y -> y) -> y -> [x] -> [y]` | Scan from right
 |          |           | `scanr1` | `(x -> x -> x) -> [x] -> [x]` | Scan from right without initial value
 |          |           | `scrtp`  | `(x -> y -> z) -> (x, y) -> (x, z)` | Apply binary function to tuple, updating right element
-|   `İ`    | `dI`      | Dotted capital I | | Access [built-in integer sequences](https://github.com/barbuz/Husk/blob/master/intSeq.hs)
+|   `İ`    | `dI`      | Dotted capital I | | Access [built-in numeric sequences](https://github.com/barbuz/Husk/wiki/Sequences)
 |   `Ṁ`    | `dM`      | `rmap`   | `(x -> y -> z) -> x -> [y] -> [z]` | Map over right argument
 |          |           | `rmaptp` | `(y -> z) -> (x, y) -> (x, z)` | Apply function to right element
 |   `Ṗ`    | `dP`      | `powset` | `[x] -> [[x]]` | All finite subsequences

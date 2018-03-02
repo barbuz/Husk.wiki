@@ -58,6 +58,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   ` `    |           | Space    | | Token separator, flag for multi-digit labels and marked lines
 |   `!`    |           | `index`  | `TNum -> [x] -> x` | Value at modular index
 |          |           | `index2` | `[x] -> TNum -> x` | `index` with flipped arguments
+|          |           | `idx2d`  | `(TNum,Tnum) -> [[x]] -> x` | Value at modular 2D index
+|          |           | `idx2d2` | `[[x]] -> (TNum,TNum) -> x` | `idx2d` with flipped arguments
 |   `\`    |           | `inv`    | `TNum -> TNum` | Reciprocal number
 |          |           | `swcase` | `TChar -> TChar` | Swap case
 |   `"`    |           | Double quote | | String delimiter
@@ -100,6 +102,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `C`    |           | `cut`    | `TNum -> [a] -> [[a]]` | Cut into sublists of given length. Negative **n** counts lengths from the end.
 |          |           | `cut2`   | `[a] -> TNum -> [[a]]` | Flipped version of `cut`
 |          |           | `cuts`   | `[TNum] -> [a] -> [[a]]` | Cut off substrings of given lengths. Negative **n** cuts from the end.
+|          |           | `cutL`   | `[[b]] -> [a] -> [[a]]` | Cut into same lengths as the lists in first input.
 |   `D`    |           | `double` | `TNum -> TNum` | Multiply by 2
 |          |           | `isuppr` | `TChar -> TNum` | Is it an uppercase letter (returns codepoint or 0)
 |          |           | `doubL`  | `[x]->[x]` | Repeats a list twice
@@ -135,6 +138,8 @@ This page documents the currently implemented commands of Husk in the order that
 |          |           | `nubwN`  | `Concrete a => TNum -> [a] -> [a]` | Longest prefix with unique subslists of length **abs(n)**. For negative **n**, remove all elements of first repeated sublist.
 |   `V`    |           | `any`    | `Concrete b => (a->b) -> [a] -> TNum` | Index of first element satisfying predicate, 0 if not found
 |          |           | `any2`   | `Concrete b => (a->a->b) -> [a] -> TNum` | Index of first element satisfying the predicate in respect to the next element in the list, 0 if not found
+|   `W`    |           | `where`    | `Concrete b => (a->b) -> [a] -> [TNum]` | Indices of elements satisfying predicate
+|          |           | `where2`   | `Concrete b => (a->a->b) -> [a] -> [TNum]` | Indices of elements satisfying the predicate in respect to the next element in the list
 |   `X`    |           | `slice`  | `TNum -> [a] -> [[a]]` | All subslists of length **n**. Negative **n** includes final stubs.
 |   `Y`    |           | `max`    | `(Concrete x) => x -> x -> x` | Maximum of two values
 |   `^`    |           | `power`  | `TNum -> TNum -> TNum` | Second argument raised to the power of the first
@@ -244,6 +249,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `€`    | `eur`     | `elem`   | `(Concrete x) => [x] -> x -> TNum` | Index of first occurrence, or 0 if not found
 |          |           | `elem'`  | `(Concrete x) => x -> [x] -> TNum` | `elem` with flipped arguments
 |          |           | `subl`   | `(Concrete x) => [x] -> [x] -> TNum` | Index of first beginning of the sublist, or 0 if not found
+|   `¥`    | `yen`     | `ixsof`  | `(Concrete x) => x -> [x] -> [TNum]` | Indices of occurrence
+|          |           | `ixsof2` | `(Concrete x) => [x] -> x -> [TNum]` | Flipped version of `ixsof`
 |   `ƒ`    | `fl`      | `fix`    | `(x -> x) -> x` | Least fixed point (used for recursion)
 |   `´`    | `acu`     | `argdup` | `(x -> x -> y) -> x -> y` | Apply twice to same argument
 |   `▲`    | `top`     | `maxl`   | `(Concrete x) => [x] -> x` | Maximum of list

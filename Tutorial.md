@@ -24,7 +24,6 @@ A compressed "hello world" program looks like this:
 [Try it!](https://tio.run/##yygtzv7//9AKj0fTWx41btA53xmr@P8/AA)
 The offline interpreter comes with a tool for finding optimal compressed representations, `compressString.hs`.
 You can also use it [online](https://tio.run/##S0oszvj/PzlFQT@/oEQ/o7Q4m6uoNC8jsTg7NSdHITk/t6Aotbg4uKQoMy9dQd0DKJivoxCeX5SToqj@/z8A).
-String compression is not a major part of Husk, but it's good to know that it exists.
 
 
 
@@ -60,7 +59,7 @@ The basic arithmetical functions are
 - `^` for power,
 - `⌉⌋` for LCM and GCD,
 - `⌈⌊` for ceiling and floor,
-- `▲▼` for maximum and minimum,
+- `yY` for maximum and minimum (which work on any two values of the same type, not just numbers),
 - `_` for negation (there are no negative literals),
 - `\` for reciprocal,
 - `±` for signum,
@@ -324,3 +323,4 @@ There are a few built-in folds and scans for common special cases:
 - `cartes` (`Π`) is the Cartesian product of a list of lists.
 - `cumsum` (`∫`) is cumulative sum of a list of numbers.
 - `cumcat` (`∫`) is cumulative concatenation of a list of lists.
+- `maxl` and `minl` (`▲▼`) give maximum and minimum elements of a list.

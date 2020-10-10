@@ -330,7 +330,7 @@ There are a few built-in folds and scans for common special cases:
 Mapping a simple function like `*4` over a list is easy: just call `m` on it like we did a couple of sections back.
 But what if you have a more complex function, one that needs several superscripts when defined as a program?
 Here you have three options: _line functions_, which are like separate definitions of named functions in more conventional programming languages; _lambda functions_, which are their anonymous inline versions; and _combinators_, which are higher order functions that glue small functions together into bigger ones.
-Combinators are the most efficient of the three in terms of code size, but require a bit more mental gymnastics.
+Combinators are the most efficient of the three in terms of code size, but require a bit more mental gymnastics and are not quite as flexible.
 In this section we focus on the first two.
 
 Let's start with line functions.

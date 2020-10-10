@@ -324,3 +324,83 @@ There are a few built-in folds and scans for common special cases:
 - `cumsum` (`∫`) is cumulative sum of a list of numbers.
 - `cumcat` (`∫`) is cumulative concatenation of a list of lists.
 - `maxl` and `minl` (`▲▼`) give maximum and minimum elements of a list.
+
+## Line and lambda functions
+
+Mapping a simple function like `*4` over a list is easy: just call `m` on it like we did a couple of sections back.
+But what if you have a more complex function, one that needs several superscripts when defined as a program?
+Here you have three options: _line functions_, which are like separate definitions of named functions in more conventional programming languages; _lambda functions_, which are their anonymous inline versions; and _combinators_, which are higher order functions that glue small functions together into bigger ones.
+Combinators are the most efficient of the three in terms of code size, but require a bit more mental gymnastics.
+In this section we focus on the first two.
+
+Let's start with line functions.
+A Husk program can consist of more than one line of code, each of which defines a function.
+The first line is the _main function_, and the rest are auxiliary.
+When the program is executed, the main function is called on the program's arguments and the result is printed.
+The auxiliary functions (and the main function) can be explicitly called using the subscript digits `₀-₉`.
+The indexing starts from 0, so that `₀` refers to the main function.
+Every line follows the same rules about the superscript arguments that we explained for the main function: `⁰¹` refer to the last argument, which is also implicitly inserted after the line unless you use `⁰` but not `¹`, and so on.
+
+Let's take an example.
+Suppose we have defined a function that takes a number `n` and returns `n*(n+5)`.
+As a full Husk program it could look like this:
+
+    *¹+5
+
+We take the implicit argument on the right, add 5, and then multiply it by the argument, which is bound to `¹`.
+Now we'd like to map this function over a list, so let's demote it to an auxiliary line and do the mapping on the main line:
+
+    m₁
+    *¹+5
+
+[Try it!](https://tio.run/##yygtzv7/P/dRUyOX1qGd2qb///@PNtQx0TGKBQA "Husk – Try It Online")
+
+Auxiliary line functions are especially handy when you want to apply the same function in several different places.
+For example, suppose you have a list of lists of numbers, like `[[1,2,3],[3,2],[5,0,3,2]]` and you want to take the average of each list and then the average of those.
+There is a built-in function `A` that computes the average of a list, but we'll use an auxiliary definition for the example's sake:
+
+    ₁m₁
+    /L¹Σ
+
+[Try it!](https://tio.run/##yygtzv7//1FTYy4Qc@n7HNp5bvH///@jow11jHSMY3WijXWMgKSpjoEOiBULAA "Husk – Try It Online")
+The average of a list is its sum (`Σ`) divided (`/`) by its length (`L`), which the second line implements.
+On the first line, we map this function over the list of lists and then call it again on the result.
+
+The second method of defining complex functions is with lambdas, or anonymous inline functions.
+Basically, whenever you have a line function with one argument that you refer to using `⁰` and/or `¹`, and you call that function from only one place, you can wrap it in `λ)` and move it to the call site.
+For example, the second program of this section is equivalent to this:
+
+    mλ*¹+5)
+
+[Try it!](https://tio.run/##yygtzv7/P/fcbq1DO7VNNf///x9tqGOkYxILAA "Husk – Try It Online")
+
+What happens is that `λ...)` denotes an unnamed function that takes one argument and returns the value of the expression `...`, inside which `⁰¹` can be used to refer to the argument.
+If you don't use either superscript, then the argument is _ignored_ and `...` is returned as-is.
+In particular, the argument is _not_ implicitly inserted after the expression unless you use `¹` in it.
+
+Lambdas and line functions play similar roles, but each has their own pros and cons when it comes to convenience and source code size.
+First (and most obviously), line functions can be used more than once, while lambdas are just inline expressions.
+Second, a lambda can be shorter than an inline function, because the trailing `)` can be omitted at end of line.
+In fact, our program above could be `mλ*¹+5`.
+Third, you can directly refer to the arguments of the surrounding line function, and of any enclosing lambdas, inside a lambda environment.
+
+Let's elaborate on the last point.
+Suppose we take a list of numbers, and want to multiply each element with the length of the list and then add the number of occurrences of that element.
+For example, `[1,2,3,3]` would become `[5,9,14,14]`; each `3` becomes `3*4+2=14` since the list has four elements, two of which equal 3.
+We can implement this function as follows:
+
+    mλ+#¹³*L³
+
+[Try it!](https://tio.run/##yygtzv7/P/fcbm3lQzsPbdbyObT5////0YY6RjrGOsaxAA "Husk – Try It Online")
+What happens here is that inside a lambda environment, every existing superscript gets "bumped up" by 2 to make room for `⁰¹`, which now refer to the lambda argument.
+Hence the `⁰¹` that referred to the list become `²³` inside the lambda.
+The familiar rules still hold: since we used the odd superscript `³`, the list is taken as an implicit argument of the entire program, and similarly for the lambda argument.
+
+There are shorthand commands `μ` and `ξ` for doubly and triply nested lambdas (which are in practice lambdas that take two or three arguments instead of one).
+The code `μ...)` is equivalent to `λλ...))` and `ξ...)` to `λλλ...)))`; the closing parentheses can again be omitted at end of line.
+For example, `μ*+¹³-)` computes the two-argument function that takes `x` and `y` and returns `(y+x)*(y-x)` (remember the argument order of `-`).
+
+Finally, it's good to remember that both lambdas and line functions can take additional arguments, which are implicitly inserted on their right.
+If you know Haskell, this is not surprising: a lambda may return a function, which can then be applied to a value.
+For example, `λ+¹*)` takes two numbers, `x` and `y`, and returns `y*x + x`.
+The superscript `¹` refers to `x`.

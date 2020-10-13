@@ -412,11 +412,11 @@ A combinator is a function that takes one or more functions as arguments and com
 Here is a list of the combinators available in Husk, roughly organized by complexity of common use cases.
 
 **I found a function I could use, but it takes its arguments in the wrong order.**
-Then use `\``, which flips the first two arguments of a function.
+Then use `` ` ``, which flips the first two arguments of a function.
 For example, maybe you want to subtract something from 10 rather than subtracting 10.
-This is done with `\`-10`.
+This is done with `` `-10 ``.
 One neat application that sometimes comes up is to flip the arguments of a higher order function, like `f` when you have a fixed list that you'd like to filter by a variable condition.
-For example, `\`fḣ10¦` filters the numbers in the range `[1,2,..,10]` based on whether they are integer multiples of the argument.
+For example, `` `fḣ10¦ `` filters the numbers in the range `[1,2,..,10]` based on whether they are integer multiples of the argument.
 
 **I have a two-argument function, and I want to use the same value as both arguments.**
 Then use `´`.

@@ -404,3 +404,55 @@ Finally, it's good to remember that both lambdas and line functions can take add
 If you know Haskell, this is not surprising: a lambda may return a function, which can then be applied to a value.
 For example, `λ+¹*)` takes two numbers, `x` and `y`, and returns `y*x + x`.
 The superscript `¹` refers to `x`.
+
+## Combinators 101
+
+Now that you know how to use line functions and lambdas, it's time to learn about the feature that lets you bypass them: combinators.
+A combinator is a function that takes one or more functions as arguments and combines them into a new function in a generic way, which means that it doesn't care exactly what kind of data the functions process.
+Here is a list of the combinators available in Husk, roughly organized by complexity of common use cases.
+
+**I found a function I could use, but it takes its arguments in the wrong order.**
+Then use `\``, which flips the first two arguments of a function.
+For example, maybe you want to subtract something from 10 rather than subtracting 10.
+This is done with `\`-10`.
+One neat application that sometimes comes up is to flip the arguments of a higher order function, like `f` when you have a fixed list that you'd like to filter by a variable condition.
+For example, `\`fḣ10¦` filters the numbers in the range `[1,2,..,10]` based on whether they are integer multiples of the argument.
+
+**I have a two-argument function, and I want to use the same value as both arguments.**
+Then use `´`.
+For example, maybe you want **n** repetitions of a number **n**, like `[2,2]` for 2 and `[4,4,4,4]` for 4.
+This is done with `´R`.
+
+**I want to apply several functions one after another.**
+Then use `oȯö`, which compose two, three and four functions respectively (for five or more, use parentheses or a line function).
+Basically, `oAB` is equivalent to `(AB)`, `ȯABC` is equivalent to `(ABC)` and `öABCD` is equivalent to `(ABCD)`.
+They are also equivalent to just putting the functions on a separate line and calling the line function (assuming they contain no superscripts).
+This works even if some of the functions take two or more arguments: `ȯ*±-` gives the sign of the difference of two numbers and multiplies it by a third number.
+We have already briefly looked at these combinators in an earlier section, and they're very common in golfed Husk.
+
+The combinator `·` is a variant of `o` for when you want to modify the second argument of a binary function.
+If `A` is binary, then `oAB` takes two values `x` and `y`, and applies `A` to `Bx` and `y`.
+Sometimes you want to apply it to `x` and `By` instead, and this can be done with `·AB`.
+
+**I want to "reuse" a value: modify it and combine with the original using some binary function.**
+Then use `S` or `Ṡ`.
+`SAB` is equivalent to the line function `A¹B`, which applies `A` to the argument `x` and `Bx`, and `ṠAB` is equivalent to `AB¹`.
+`B` is often a composition of several functions.
+As a simple example that we have already used before, `mS*+5` maps the function `n -> n*(n+5)` over a list.
+
+**I want to do two different things to a value and combine the results.**
+Then use `§`.
+`§ABC` is equivalent to `AB¹C`: it applies `B` and `C` to its argument and feeds both results to `A`.
+For example, `§/LΣ` computes the average of a list.
+This combinator has a second mode too: if `B` and `C` are two-argument functions, then `§ABC` takes two arguments as well, feeds both to `B` and `C` and the results to `A`.
+For example, `§e+*` computes `[x+y,x*y]` from `x` and `y`.
+
+**I want to do the same thing to two values and combine the results.**
+Then use `¤`.
+`¤AB` takes two values, applies `B` to both and feeds the results to `A`.
+For example, `¤=Σ` checks if two lists sum to the same value, and `¤-□` computes `y^2-x^2` from `x` and `y`.
+
+**I want to do different things to two values and combine the results.**
+Then use `~`.
+`~ABC` takes two values `x` and `y`, and applies `A` to `Bx` and `Cy`.
+It seems rare in practice that `~` is the only shortest way to implement something, but sometimes it is.

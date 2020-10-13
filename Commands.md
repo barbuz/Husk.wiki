@@ -240,8 +240,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument
-|   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic point by iterating
-|          |           | `fixpL`   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic point under concatenation
+|   `ω`    | `ohm`     | `fixp`   | `(Concrete x) => (x -> x) -> x -> x` | Find periodic (usually fixed) point by iterating
+|          |           | `fixpL`   | `(Concrete x) => (x -> [x]) -> x -> [x]` | Find periodic (usually fixed) point under map-and-concatenate
 | `⁰`-`⁹`  | `Nul`-`Nin` | Superscript digits | | Lambda arguments
 |   `¢`    | `cnt`     | `cycle`  | `[x] -> [x]` | Repeat list infinitely
 |   `£`    | `gbp`     | `oelem`  | `(Concrete x) => [x] -> x -> TNum` | Like `elem`, but the list is supposed to be sorted

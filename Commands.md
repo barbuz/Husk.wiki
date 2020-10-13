@@ -73,7 +73,7 @@ This page documents the currently implemented commands of Husk in the order that
 |   `'`    |           | Single quote | | Character delimiter
 |   `()`   |           | Parentheses | | Group expressions
 |   `*`    |           | `mul`    | `TNum -> TNum -> TNum` | Multiply numbers
-|          |           | `replen` | `[x] -> TNum -> [x]` | Repeat list to multiply its length by **n**
+|          |           | `replen` | `[x] -> TNum -> [x]` | Repeat list to multiply its length by **n**; negative **n** also reverses the list
 |          |           | `repln'` | `TNum -> [x] -> [x]` | `replen` with flipped arguments
 |          |           | `cart2`  | `[x] -> [x] -> [[x]]` | Cartesian product with 2-element lists
 |          |           | `ccons`  | `[x] -> [[x]] -> [[x]]` | Cartesian product with `cons`

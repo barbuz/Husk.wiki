@@ -235,8 +235,8 @@ This page documents the currently implemented commands of Husk in the order that
 |   `π`    | `pi`      | `cpow`   | `TNum -> [x] -> [[x]]` | Cartesian power
 |          |           | `cpow'`  | `[x] -> TNum -> [[x]]` | Flipped version of `cpow`
 |          |           | `cpowN`  | `TNum -> TNum -> [[TNum]]` | Cartesian power of range **[1..n]**
-|   `σ`    | `sjg`     | `subs`   | `(Concrete x) => [x] -> [x] -> [x]` | Substitute list elements according to mapping. Each element is mapped to the one after its first occurrence, or itself.
-|          |           | `subs2`  | `(Concrete x) => [[x]] -> [x] -> [x]` | Like `subs` but with multiple lists. The first matching one is used for each element.
+|   `σ`    | `sjg`     | `subs`   | `(Concrete x) => x -> x -> [x] -> [x]` | Substitute all occurrences of an element.
+|          |           | `subs2`  | `(Concrete x) => [x] -> [x] -> [x] -> [x]` | Substitute all occurrences of a contiguous sublist.
 |   `φ`    | `phi`     | Small phi | | Self-referential anonymous function
 |   `χ`    | `chi`     | Small chi | | Self-referential anonymous function with 2 extra arguments
 |   `ψ`    | `psi`     | Small psi | | Self-referential anonymous function with extra argument

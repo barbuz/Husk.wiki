@@ -97,7 +97,7 @@ The argument can be accessed with the superscripts `⁰¹`, and the closing pare
 The exact semantics depend on which superscripts are used in `E`.
 
 - If `¹` is not present, then `λE)` evaluates to `E` with occurrences of `⁰` replaced by the argument. If `⁰` is also not present, the argument is ignored and `E` is returned as such.
-- If `¹` is present, then `λE)` evaluates to `E¹` with occurrences of `¹` replaced by the argument `x`, and occurrences of `⁰` replaced by a higher order function that takes a function, flips its arguments and evaluates it on `x`. This means there are two effects: the argument is implicitly appended to `E`, and each occurrence of `⁰F` in `E`, where `F` is a function, becomes a shorthand for `\`F¹`.
+- If `¹` is present, then `λE)` evaluates to `E¹` with occurrences of `¹` replaced by the argument `x`, and occurrences of `⁰` replaced by a higher order function that takes a function, flips its arguments and evaluates it on `x`. This means there are two effects: the argument is implicitly appended to `E`, and each occurrence of `⁰F` in `E`, where `F` is a function, becomes a shorthand for `` `F¹ ``.
 
 With nested lambdas, we use a variant of _de Bruijn indexing_ with superscripts `⁰` through `⁹`: `⁰¹` refer to the variable of the closest lambda, `²³` the variable of the next one, and so on.
 In general, odd-numbered superscripts are implicitly inserted after the expressions if present, while even-numbered superscripts are not; if both are present, the even-numbered superscript refers to a higher-order function as specified above.

@@ -1,18 +1,20 @@
 This page documents the currently implemented commands of Husk in the order that they appear on the codepage.
 
+For those unfamiliar with the Haskell-style type description, the descriptions are formatted as `(funcArg1) -> (funcArg2) -> ... arg1 ->  arg2 -> ... -> output`
+
 | **Char** | **Alias** | **Name** | **Type** | **Description**
 |   ---    |   ---     |   ---    |   ---    |   ---
 |   `¤`    | `cur`     | `combin` | `(y -> y -> z) -> (x -> y) -> x -> x -> z` | Compose both arguments of binary function
-|   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2
+|   `½`    | `hlf`     | `halve`  | `TNum -> TNum` | Divide by 2 (does not floor)
 |          |           | `islowr` | `TChar -> TNum` | Is it a lowercase letter (returns codepoint or 0)
 |          |           | `halfL`  | `[x] -> [[x]]` | Split a list into two halves. If the length is odd, the first half will be longer.
 |   `↕`    | `ud`      | `span`   | `(Concrete y) => (x -> y) -> [x] -> ([x], [x])` | Split at first value where function gives falsy result
 |   `↑`    | `up`      | `take`   | `TNum -> [x] -> [x]` | Take **n** elements from list. Negative **n** takes from the end
 |          |           | `take2`  | `[x] -> TNum -> [x]` | Flipped version of `take`
-|          |           | `takew`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Longest prefix where function gives truthy result
+|          |           | `takew`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Longest prefix where function gives truthy result on each individual element
 |   `↓`    | `dow`     | `drop`   | `TNum -> [x] -> [x]` | Drop **n** elements from list. Negative **n** drops from the end
 |          |           | `drop2`  | `[x] -> TNum -> [x]` | Flipped version of `drop`
-|          |           | `dropw`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Drop longest prefix where function gives truthy result
+|          |           | `dropw`  | `(Concrete y) => (x -> y) -> [x] -> [x]` | Drop longest prefix where function gives truthy result on each individual element
 |   `↔`    | `lr`      | `swap`   | `(x, y) -> (y, x)` | Swap a pair
 |          |           | `rev`    | `[x] -> [x]` | Reverse a list
 |          |           | `revnum` | `TNum -> TNum` | Reverse the digits of a number

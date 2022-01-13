@@ -1,7 +1,9 @@
 This page is a short (and incomplete) tutorial to the basics of Husk.
 You are encouraged to try out the examples yourself, either by following the links to the online interpreter at [Try It Online](https://tio.run/#husk) (courtesy of [Dennis from PPCG](https://codegolf.stackexchange.com/users/12012/dennis)), or downloading and using the offline interpreter.
 
+*How do I type the weird symbols?*
 
+Husk has an online keyboard at https://abrudz.github.io/lb/husk. To type husk code in an editor, it is recommended to use the verbose ASCII format.
 
 ## Hello, World!
 
